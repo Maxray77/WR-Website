@@ -320,7 +320,7 @@ export const RESCUE_BY_YEAR = [
   { year: 2022, total: 3385 }, // Case serials #23,013–#26,397
   { year: 2023, total: 3383 }, // Case serials #26,398–#29,780
   { year: 2024, total: 3685 }, // Case serials #29,781–#33,465
-  { year: 2025, total: 4184 }, // Case serials #33,466–#37,649 (4,214 birds)
+  { year: 2025, total: 4214 }, // Serials #33,466–#37,649 (4,184) + 30 sub-numbered rows 34959 II–XXXI
   { year: 2026, total: 4118 }, // Partial year (Jan 1 – Nov 30): case serials #37,650 → #41,767
 ];
 
