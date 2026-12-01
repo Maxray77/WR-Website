@@ -222,7 +222,7 @@ RAZORPAY_WEBHOOK_SECRET=...           # Razorpay webhook HMAC secret
 
 ## Current Status
 
-**Last updated by:** Claude Code — 2026-12-01 — **FY 2025-26 audited accounts + 2026 intake through 30 Nov.** Branch `claude/kind-carson-43nax9` (NOT yet merged to `main`).
+**Last updated by:** Claude Code — 2026-12-01 — **FY 2025-26 audited accounts + 2026 intake through 30 Nov.** **Merged to `main` and pushed 2026-12-01** (fast-forward from `52cac0b`; production build passed locally). Vercel auto-deploys.
 
 - **2026 intake 2,921 → 4,118** (Jan 1 – Nov 30) in `RESCUE_BY_YEAR` + Wingman; `/annual-reports` chart now says 2026 is partial. Method: case-sheet serials (#37,650 → #41,767). Sources: the new case app's exports (Aug 29–Oct 27, Oct, Nov). Monthly: Aug 487 · Sep 254 · Oct 233 · Nov 223 — Sep/Oct/Nov serial ranges match the app's "Animals admitted" exactly. **Aug 1–20 (#40,571–#40,898) is inferred from serials only**; the app exports hold no records before 21 Aug.
 - **FY 2025-26 added to `/financials`** (6-year table, metrics, footnotes) and to `EXPENDITURE_BY_YEAR` (heads reconcile to the audited ₹81,10,471.76 to the paisa). Audit dated 15/10/2026, UDIN 26091911MDJUGQ6114. **Key quirk:** auditors charged FA additions (₹38,57,624) to the I&E A/c *and* depreciation (₹8,15,662) → accounting deficit (₹7,87,535). New `assetsChargedToIE` field + deficit label/note in `ExpenditureBreakdown.tsx`; `formatINR` now renders negatives as `(₹x)`. No Direct/Indirect split this year.
