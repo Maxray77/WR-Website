@@ -321,7 +321,7 @@ export const RESCUE_BY_YEAR = [
   { year: 2023, total: 3398 },
   { year: 2024, total: 3670 },
   { year: 2025, total: 4214 },
-  { year: 2026, total: 2921 }, // Partial year (Jan 1 – July 31)
+  { year: 2026, total: 4118 }, // Partial year (Jan 1 – Nov 30): case serials #37,650 → #41,767
 ];
 
 // ─── Donation Amounts ───

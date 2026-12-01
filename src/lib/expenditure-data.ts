@@ -2,6 +2,7 @@
 // Source: Audited consolidated financial statements (A. Rehman & Associates, CAs)
 // FY 2020-21 & FY 2021-22 figures reconstructed from the audited I&E A/c.
 // FY 2022-23, 2023-24, 2024-25 totals from the 5-year consolidated summary;
+// FY 2025-26 from the audited consolidated I&E A/c (Excel, dated 15/10/2026);
 // detailed line-item breakdowns pending typed-up source data.
 
 export const INR_PER_USD = 84.5;
@@ -25,10 +26,77 @@ export type YearExpenditure = {
   totalExpenditure: number;
   surplus: number;
   capex?: number; // Major equipment / fixed-asset investment
+  assetsChargedToIE?: number; // Fixed assets charged to the I&E A/c (FY 2025-26 treatment)
   heads?: ExpenditureHead[]; // omit when detailed breakdown isn't published yet
 };
 
 export const EXPENDITURE_BY_YEAR: YearExpenditure[] = [
+  {
+    // FY 2025-26 — audited consolidated I&E A/c (A. Rehman & Associates, dated 15/10/2026).
+    // This year the auditor charged "Fixed assets created out of Contribution"
+    // (₹38,57,624) to the I&E A/c and credited the same amount to a Capital
+    // Reserve on the Balance Sheet, so it is shown as a head here (not as capex)
+    // and the year closes in an accounting deficit. Heads sum to the audited total.
+    fy: "2025-26",
+    label: "FY 2025-26",
+    totalIncome: 7322937,
+    totalExpenditure: 8110472,
+    surplus: -787535,
+    assetsChargedToIE: 3857624,
+    heads: [
+      {
+        name: "Wages, Salaries & Honorarium",
+        amount: 1936241,
+        color: "bg-teal",
+        subItems: [
+          { name: "Salaries", amount: 1377651 },
+          { name: "Honorarium", amount: 535000 },
+          { name: "Wages", amount: 23590 },
+        ],
+      },
+      {
+        name: "Food for Birds",
+        amount: 134740,
+        color: "bg-amber",
+      },
+      {
+        name: "Rescue & Release Logistics",
+        amount: 27057,
+        color: "bg-success",
+      },
+      {
+        name: "Medicine, Service Charges & Direct Hospital Expenses",
+        amount: 481440,
+        color: "bg-danger",
+        subItems: [
+          { name: "Medicine for Birds", amount: 136848 },
+          { name: "Service Charges (Hospital)", amount: 32375 },
+          { name: "Clinic Rent", amount: 273500 },
+          { name: "Ambulance Expenses", amount: 38717 },
+        ],
+      },
+      {
+        name: "Other Operational Expenses",
+        amount: 1673370,
+        color: "bg-slate",
+        subItems: [
+          { name: "Audit & Professional Fees (audit, accounting, professional)", amount: 108500 },
+          { name: "Office & Utilities (electricity, phone, bank, postage, printing, advertisement, computer hardware)", amount: 429798 },
+          { name: "Repair & Maintenance (incl. AC service)", amount: 85322 },
+          { name: "Staff Welfare & Travel (hospitality, staff entertainment, conveyance, tour, festival)", amount: 138928 },
+          { name: "Depreciation (₹8,15,662) & Miscellaneous (misc., custom duty, asset expenses)", amount: 910821 },
+        ],
+      },
+      {
+        name: "Clinical Equipment Added (charged to I&E A/c)",
+        amount: 3857624,
+        color: "bg-teal-dark",
+        subItems: [
+          { name: "FPD X-Ray ₹5.58L, X-Ray Machine ₹4.22L, Centrifuge ₹4.75L, Laser ₹3.53L, Microwave Ablation ₹3.02L, Piezo Surgical ₹2.30L, Chemistry Analyser ₹2.25L, Veterinary Incubator ₹2.15L, Ultrasonic Scalpel ₹1.83L, Anaesthesia Machine ₹1.64L, other equipment", amount: 3857624 },
+        ],
+      },
+    ],
+  },
   {
     fy: "2024-25",
     label: "FY 2024-25",
@@ -275,13 +343,20 @@ export const EXPENDITURE_BY_YEAR: YearExpenditure[] = [
 
 export function formatINR(amount: number): string {
   // Indian numbering: 12,34,567 (lakh/crore grouping)
+  // Negative amounts (deficits) are shown in accounting style: (₹7,87,535)
   const rounded = Math.round(amount);
-  const s = rounded.toString();
-  if (s.length <= 3) return `₹${s}`;
-  const last3 = s.slice(-3);
-  const rest = s.slice(0, -3);
-  const formattedRest = rest.replace(/\B(?=(\d{2})+(?!\d))/g, ",");
-  return `₹${formattedRest},${last3}`;
+  const neg = rounded < 0;
+  const s = Math.abs(rounded).toString();
+  let out: string;
+  if (s.length <= 3) {
+    out = `₹${s}`;
+  } else {
+    const last3 = s.slice(-3);
+    const rest = s.slice(0, -3);
+    const formattedRest = rest.replace(/\B(?=(\d{2})+(?!\d))/g, ",");
+    out = `₹${formattedRest},${last3}`;
+  }
+  return neg ? `(${out})` : out;
 }
 
 export function formatUSD(amount: number): string {

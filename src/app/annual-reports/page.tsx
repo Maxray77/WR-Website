@@ -87,6 +87,9 @@ export default function AnnualReportsPage() {
                 </div>
               ))}
             </div>
+            <p className="mt-6 text-xs text-slate">
+              2026 is a partial year: 1 January – 30 November 2026.
+            </p>
           </div>
         </div>
       </section>

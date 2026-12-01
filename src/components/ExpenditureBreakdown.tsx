@@ -126,6 +126,21 @@ function BreakdownDetails({ year }: { year: YearExpenditure }) {
         </div>
       )}
 
+      {year.assetsChargedToIE !== undefined && (
+        <p className="mt-4 text-xs text-slate flex items-start gap-2">
+          <Info size={14} className="text-amber mt-0.5 shrink-0" />
+          <span>
+            In {year.label} the auditors charged the clinical equipment added
+            to our asset register ({formatINR(year.assetsChargedToIE)}) to the
+            Income &amp; Expenditure A/c and also charged depreciation, so the
+            year closes in an accounting deficit. Running costs excluding that
+            equipment were{" "}
+            {formatINR(year.totalExpenditure - year.assetsChargedToIE)},
+            including depreciation.
+          </span>
+        </p>
+      )}
+
       <p className="mt-4 text-xs text-slate flex items-start gap-2">
         <Info size={14} className="text-teal mt-0.5 shrink-0" />
         <span>
@@ -148,7 +163,7 @@ function BreakdownDetails({ year }: { year: YearExpenditure }) {
           value={formatINR(year.totalExpenditure)}
         />
         <Stat
-          label="Surplus (reinvested)"
+          label={year.surplus < 0 ? "Deficit (accounting)" : "Surplus (reinvested)"}
           value={formatINR(year.surplus)}
           accent
         />
@@ -177,7 +192,7 @@ function BreakdownPending({ year }: { year: YearExpenditure }) {
           value={formatINR(year.totalExpenditure)}
         />
         <Stat
-          label="Surplus (reinvested)"
+          label={year.surplus < 0 ? "Deficit (accounting)" : "Surplus (reinvested)"}
           value={formatINR(year.surplus)}
           accent
         />

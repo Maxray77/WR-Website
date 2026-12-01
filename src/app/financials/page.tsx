@@ -8,10 +8,10 @@ import ExpenditureBreakdown from "@/components/ExpenditureBreakdown";
 export const metadata: Metadata = {
   title: "Financial Transparency",
   description:
-    "Wildlife Rescue financial transparency — 5 years of audited income, expenditure, capital investment and balance sheet figures with downloadable PDF and Excel.",
+    "Wildlife Rescue financial transparency — 6 years of audited income, expenditure, capital investment and balance sheet figures with downloadable PDF and Excel.",
 };
 
-const FINANCIAL_YEARS = ["FY 2020-21", "FY 2021-22", "FY 2022-23", "FY 2023-24", "FY 2024-25"];
+const FINANCIAL_YEARS = ["FY 2020-21", "FY 2021-22", "FY 2022-23", "FY 2023-24", "FY 2024-25", "FY 2025-26"];
 
 type FinRow = { label: string; values: (string | null)[]; usd?: (string | null)[]; bold?: boolean; surplus?: boolean };
 type FinSection = { heading: string; rows: FinRow[] };
@@ -20,38 +20,39 @@ const FINANCIAL_TABLE: FinSection[] = [
   {
     heading: "Income",
     rows: [
-      { label: "Donations Received (cash)",  values: ["₹21,03,612", "₹22,64,673", "₹28,86,686", "₹28,90,766", "₹39,61,353"] },
-      { label: "Donations Received in Kind", values: [null,         null,         "₹2,07,068",  "₹60,465",    "₹1,56,016"] },
-      { label: "Other Income / Job Work",    values: [null,         null,         null,         "₹37,654",    "₹1,26,730"] },
-      { label: "Interest Received",          values: ["₹14,247",    "₹7,432",     "₹12,543",    "₹19,247",    "₹22,548"] },
-      { label: "Total Income",               values: ["₹21,17,859", "₹22,72,105", "₹31,06,297", "₹30,08,132", "₹42,66,647"], usd: ["~$28,543", "~$30,498", "~$38,732", "~$36,330", "~$50,493"], bold: true },
+      { label: "Donations Received (cash)",  values: ["₹21,03,612", "₹22,64,673", "₹28,86,686", "₹28,90,766", "₹39,61,353", "₹43,11,844"] },
+      { label: "Donations Received in Kind", values: [null,         null,         "₹2,07,068",  "₹60,465",    "₹1,56,016", "₹28,70,044"] },
+      { label: "Other Income / Job Work",    values: [null,         null,         null,         "₹37,654",    "₹1,26,730", "₹1,24,195"] },
+      { label: "Interest Received",          values: ["₹14,247",    "₹7,432",     "₹12,543",    "₹19,247",    "₹22,548", "₹16,854"] },
+      { label: "Total Income",               values: ["₹21,17,859", "₹22,72,105", "₹31,06,297", "₹30,08,132", "₹42,66,647", "₹73,22,937"], usd: ["~$28,543", "~$30,498", "~$38,732", "~$36,330", "~$50,493", "~$83,215"], bold: true },
     ],
   },
   {
     heading: "Expenditure (per Income & Expenditure A/c)",
     rows: [
-      { label: "Direct Expenses",            values: ["₹6,38,868",  "₹4,66,185",  "₹15,40,394", "₹28,15,233", "₹34,72,571"] },
-      { label: "Indirect Expenses",          values: ["₹9,60,559",  "₹16,16,859", "₹12,65,313", "₹1,24,488",  "₹3,71,772"] },
-      { label: "Fixed Asset Purchased — FCRA (on I&E)¹", values: ["₹2,80,435", "₹33,900", null, null, null] },
-      { label: "Total Expenditure",          values: ["₹18,79,862", "₹21,16,944", "₹28,05,707", "₹29,39,721", "₹38,44,343"], usd: ["~$25,335", "~$28,415", "~$34,984", "~$35,504", "~$45,495"], bold: true },
-      { label: "Surplus / (Deficit)",        values: ["₹2,31,997",  "₹1,55,180",  "₹3,00,591",  "₹68,411",    "₹4,22,304"],   usd: ["~$3,127", "~$2,083", "~$3,748", "~$826", "~$4,997"], surplus: true },
+      { label: "Direct Expenses",            values: ["₹6,38,868",  "₹4,66,185",  "₹15,40,394", "₹28,15,233", "₹34,72,571", null] },
+      { label: "Indirect Expenses",          values: ["₹9,60,559",  "₹16,16,859", "₹12,65,313", "₹1,24,488",  "₹3,71,772", null] },
+      { label: "Operating Expenses incl. Depreciation (no Direct/Indirect split)⁴", values: [null, null, null, null, null, "₹42,52,848"] },
+      { label: "Fixed Assets charged to I&E A/c¹", values: ["₹2,80,435", "₹33,900", null, null, null, "₹38,57,624"] },
+      { label: "Total Expenditure",          values: ["₹18,79,862", "₹21,16,944", "₹28,05,707", "₹29,39,721", "₹38,44,343", "₹81,10,472"], usd: ["~$25,335", "~$28,415", "~$34,984", "~$35,504", "~$45,495", "~$92,164"], bold: true },
+      { label: "Surplus / (Deficit)",        values: ["₹2,31,997",  "₹1,55,180",  "₹3,00,591",  "₹68,411",    "₹4,22,304", "(₹7,87,535)"],   usd: ["~$3,127", "~$2,083", "~$3,748", "~$826", "~$4,997", "(~$8,949)"], surplus: true },
     ],
   },
   {
     heading: "Capital Investment (per Fixed Assets Schedule)",
     rows: [
-      { label: "Fixed Asset Additions during year²", values: ["₹1,32,924", "₹1,51,826", "₹80,160", "₹2,17,510", "₹12,70,749"] },
+      { label: "Fixed Asset Additions during year²", values: ["₹1,32,924", "₹1,51,826", "₹80,160", "₹2,17,510", "₹12,70,749", "₹38,57,624"] },
     ],
   },
   {
     heading: "Balance Sheet (closing position as at 31 March)",
     rows: [
-      { label: "Fixed Assets — Net Book Value (WDV)", values: ["₹1,90,448", "₹2,93,098", "₹3,17,701", "₹4,67,208", "₹15,56,533"] },
-      { label: "Cash & Bank balances",       values: ["₹2,19,589", "₹3,49,273", "₹5,98,438", "₹4,46,409", "₹1,16,375"] },
-      { label: "Security Deposit",           values: ["₹40,000",   "₹40,000",   "₹40,000",   "₹40,000",   "₹40,000"] },
-      { label: "Total Assets³",              values: ["₹4,50,837", "₹6,82,361", "₹9,55,849", "₹9,76,566", "₹19,14,374"], usd: ["~$6,076", "~$9,159", "~$11,919", "~$11,794", "~$22,655"], bold: true },
-      { label: "Capital Fund (closing)",     values: ["₹2,31,513", "₹3,86,692", "₹6,87,283", "₹7,55,694", "₹11,77,998"] },
-      { label: "Unsecured Loans (closing)",  values: ["₹1,32,844", "₹1,32,444", "₹1,32,444", "₹1,01,942", "₹44,122"] },
+      { label: "Fixed Assets — Net Book Value (WDV)", values: ["₹1,90,448", "₹2,93,098", "₹3,17,701", "₹4,67,208", "₹15,56,533", "₹45,98,515"] },
+      { label: "Cash & Bank balances",       values: ["₹2,19,589", "₹3,49,273", "₹5,98,438", "₹4,46,409", "₹1,16,375", "₹1,71,954"] },
+      { label: "Security Deposit",           values: ["₹40,000",   "₹40,000",   "₹40,000",   "₹40,000",   "₹40,000", "₹40,000"] },
+      { label: "Total Assets³",              values: ["₹4,50,837", "₹6,82,361", "₹9,55,849", "₹9,76,566", "₹19,14,374", "₹48,62,881"], usd: ["~$6,076", "~$9,159", "~$11,919", "~$11,794", "~$22,655", "~$55,260"], bold: true },
+      { label: "Capital Fund (closing)",     values: ["₹2,31,513", "₹3,86,692", "₹6,87,283", "₹7,55,694", "₹11,77,998", "₹42,48,088"] },
+      { label: "Unsecured Loans (closing)",  values: ["₹1,32,844", "₹1,32,444", "₹1,32,444", "₹1,01,942", "₹44,122", "₹73,254"] },
     ],
   },
 ];
@@ -67,7 +68,7 @@ export default function FinancialsPage() {
             Financial Transparency
           </h1>
           <p className="mt-4 text-xl text-white/80 max-w-2xl mx-auto">
-            Every rupee accounted for. Five years of audited income, expenditure, and capital investment.
+            Every rupee accounted for. Six years of audited income, expenditure, and capital investment.
           </p>
         </div>
       </section>
@@ -77,10 +78,10 @@ export default function FinancialsPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { stat: "₹42.7L", label: "Annual budget (2024-25)", sub: "~US$ 50,493" },
-              { stat: "2x", label: "Income growth", sub: "FY 2020-21 → FY 2024-25" },
-              { stat: "₹4.22L", label: "FY 2024-25 surplus", sub: "Reinvested into operations" },
-              { stat: "₹12.7L", label: "FY 2024-25 capex", sub: "Ambulance + clinic equipment" },
+              { stat: "₹73.2L", label: "Total income (2025-26)", sub: "Incl. ₹28.7L received in kind" },
+              { stat: "2x", label: "Cash donations growth", sub: "FY 2020-21 → FY 2025-26" },
+              { stat: "₹42.5L", label: "Running costs (2025-26)", sub: "Excl. equipment, incl. depreciation" },
+              { stat: "₹38.6L", label: "Equipment added (2025-26)", sub: "X-ray, laser, centrifuge & more" },
             ].map((m) => (
               <div key={m.label} className="bg-white rounded-xl p-6 border border-gray-100 text-center">
                 <div className="text-3xl font-bold text-teal font-[family-name:var(--font-poppins)]">
@@ -98,11 +99,11 @@ export default function FinancialsPage() {
       <section className="bg-offwhite py-16 lg:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            title="5-Year Audited Financials"
+            title="6-Year Audited Financials"
             subtitle="Complete income, expenditure, capital investment and balance sheet data."
           />
 
-          {/* 5-Year Income/Expenditure/Capital/Balance Sheet Table */}
+          {/* 6-Year Income/Expenditure/Capital/Balance Sheet Table */}
           <div className="bg-white rounded-2xl border border-gray-100 overflow-hidden mb-6 shadow-sm">
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
@@ -176,26 +177,26 @@ export default function FinancialsPage() {
           {/* Footnotes */}
           <div className="text-xs text-slate space-y-1.5 mb-6 max-w-5xl">
             <p>
-              <sup>1</sup> In FY 2020-21 and FY 2021-22, certain FCRA-funded fixed asset purchases were recorded directly on the Income & Expenditure A/c (₹2,80,435 and ₹33,900 respectively) rather than being capitalised. From FY 2022-23 onwards all fixed asset purchases are capitalised on the Balance Sheet.
+              <sup>1</sup> In FY 2020-21 and FY 2021-22, certain FCRA-funded fixed asset purchases were recorded directly on the Income & Expenditure A/c (₹2,80,435 and ₹33,900 respectively) rather than being capitalised. From FY 2022-23 to FY 2024-25 fixed asset purchases were capitalised on the Balance Sheet only. In FY 2025-26 the auditors charged the year&rsquo;s fixed asset additions (₹38,57,624, &ldquo;Fixed assets created out of Contribution&rdquo;) to the Income & Expenditure A/c and credited the same amount to a Capital Reserve on the Balance Sheet, alongside depreciation of ₹8,15,662 — which is why FY 2025-26 shows an accounting deficit of ₹7,87,535.
             </p>
             <p>
-              <sup>2</sup> Total 5-year Fixed Asset Additions: ₹18,53,170. The major FY 2024-25 capex (₹12,70,749) reflects the purchase of an Ambulance (₹10,15,000), Anaesthesia Machine (₹1,41,116), Oxygen Concentrator (₹57,000) and other clinic equipment.
+              <sup>2</sup> Total 6-year Fixed Asset Additions: ₹57,10,794. FY 2025-26 additions (₹38,57,624) are almost entirely clinical equipment — FPD X-Ray (₹5,57,946), Centrifuge (₹4,75,197), X-Ray Machine (₹4,22,360), Laser Machine (₹3,52,600), Microwave Ablation (₹3,01,640), Piezo Surgical (₹2,30,000), Chemistry Analyser (₹2,25,347), Veterinary Incubator (₹2,14,905), Ultrasonic Scalpel (₹1,83,480), additions to the Anaesthesia Machine (₹1,64,298) and other items; the same year records ₹28,70,044 of donations received in kind. The major FY 2024-25 capex (₹12,70,749) reflects the purchase of an Ambulance (₹10,15,000), Anaesthesia Machine (₹1,41,116), Oxygen Concentrator (₹57,000) and other clinic equipment.
             </p>
             <p>
               <sup>3</sup> Selected balance sheet lines are shown for clarity and do not sum to Total Assets. Total Assets is the audited figure and includes other assets — such as receivables and advances — that are not itemised above; minor differences in individual years are being reconciled against the source statements. For the complete balance sheet, please see the audited financial statements.
             </p>
             <p>
-              Figures compiled from audited consolidated financial statements (A. Rehman & Associates, Chartered Accountants). Direct vs Indirect Expense classification varies year-on-year in the source statements; Total Expenditure is the directly comparable measure.
+              Figures compiled from audited consolidated financial statements (A. Rehman & Associates, Chartered Accountants). Direct vs Indirect Expense classification varies year-on-year in the source statements; Total Expenditure is the directly comparable measure. <sup>4</sup> The FY 2025-26 audited I&E A/c lists expenses as a single schedule without a Direct/Indirect split.
             </p>
             <p>
-              US$ figures are translated from the audited INR figures at the FY-average RBI reference rate for each financial year (FY 2020-21: ₹74.2/$, FY 2021-22: ₹74.5/$, FY 2022-23: ₹80.2/$, FY 2023-24: ₹82.8/$, FY 2024-25: ₹84.5/$). Audited figures are in INR; USD shown for international donors and is indicative only.
+              US$ figures are translated from the audited INR figures at the FY-average RBI reference rate for each financial year (FY 2020-21: ₹74.2/$, FY 2021-22: ₹74.5/$, FY 2022-23: ₹80.2/$, FY 2023-24: ₹82.8/$, FY 2024-25: ₹84.5/$, FY 2025-26: ₹88.0/$). Audited figures are in INR; USD shown for international donors and is indicative only.
             </p>
           </div>
 
           {/* Download buttons */}
           <div className="flex flex-wrap gap-3 mb-12">
             <a
-              href="/annual-reports/wr-financials-5yr.pdf"
+              href="/annual-reports/wr-financials-6yr.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-teal hover:bg-teal-dark text-white px-5 py-2.5 rounded-lg text-sm font-semibold transition-colors"
@@ -204,7 +205,7 @@ export default function FinancialsPage() {
               Download PDF
             </a>
             <a
-              href="/annual-reports/wr-financials-5yr.xlsx"
+              href="/annual-reports/wr-financials-6yr.xlsx"
               className="inline-flex items-center gap-2 bg-white hover:bg-offwhite text-teal-dark border border-teal-dark/30 hover:border-teal-dark px-5 py-2.5 rounded-lg text-sm font-semibold transition-colors"
             >
               <FileSpreadsheet className="w-4 h-4" />
