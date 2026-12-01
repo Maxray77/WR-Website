@@ -20,7 +20,7 @@ import { CONDITIONS_LIST } from "@/lib/conditions-data";
 export const metadata: Metadata = {
   title: "Conditions We Treat — Medical Cases at Wildlife Rescue",
   description:
-    "From manja string lacerations to fractures, orphans, avian pox, and septicemia — learn about the medical conditions Wildlife Rescue treats in 3,500+ birds each year.",
+    "From manja string lacerations to fractures, orphans, avian pox, and septicemia — learn about the medical conditions Wildlife Rescue treats in 3,500+ birds every year since 2024.",
 };
 
 const ICON_MAP: Record<string, React.ReactNode> = {
@@ -96,7 +96,7 @@ export default function ConditionsPage() {
             Conditions We Treat
           </h1>
           <p className="mt-4 text-xl text-white/80 max-w-2xl mx-auto">
-            3,500+ birds every year. From manja lacerations to fractures,
+            3,500+ birds every year since 2024. From manja lacerations to fractures,
             orphans, and infectious diseases — every case gets expert care.
           </p>
         </div>
@@ -107,7 +107,7 @@ export default function ConditionsPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-3 gap-6">
             {[
-              { stat: "3,500+", label: "Cases per year" },
+              { stat: "3,500+", label: "Cases per year since 2024" },
               { stat: "106+", label: "Species treated" },
               { stat: "20+", label: "Years of expertise" },
             ].map((item) => (
