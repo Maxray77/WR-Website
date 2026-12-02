@@ -124,7 +124,7 @@ export default function FinancialsPage() {
                     <React.Fragment key={section.heading}>
                       <tr className="bg-teal-light">
                         <td
-                          colSpan={6}
+                          colSpan={FINANCIAL_YEARS.length + 1}
                           className="px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-teal-dark"
                         >
                           {section.heading}
