@@ -222,6 +222,14 @@ RAZORPAY_WEBHOOK_SECRET=...           # Razorpay webhook HMAC secret
 
 ## Current Status
 
+**Last updated by:** Claude Code — 2026-12-02 — **`/financials` table fix + Raptor Nest push.** `main` = `480ed49` + this handoff commit (pushed, Vercel auto-deploys).
+
+- **`/financials` section bands now span the FY 2025-26 column** (`480ed49`). The teal-light heading rows (INCOME, EXPENDITURE…) had a hardcoded `colSpan={6}`; adding FY 2025-26 made 7 columns. Now `colSpan={FINANCIAL_YEARS.length + 1}`, so future years stay covered. Not previewed in-session (no `node_modules` in the cloud container) — eyeball it live.
+- **Raptor Nest** (`Maxray77/raptor-nest`, private — the Social + Email Marketing app) lives locally at `C:\Users\maxra\Documents\Claude\Social Media and Marketing Email App` (the folder name does NOT say "Raptor Nest"). User pushed one pending local commit from there: `765b1c2` "Newsletters: counts update by themselves while an email is going out". GitHub and local now match. Branch `website-signup-endpoint` is fully merged (14 behind `main`, 0 ahead).
+- **Still open:** the four schools' photos (21 images) for `/education-outreach` — REMIND THE USER.
+
+---
+
 **Last updated by:** Claude Code — 2026-12-01 — **FY 2025-26 audited accounts + 2026 intake through 30 Nov.** **Merged to `main` and pushed 2026-12-01** (fast-forward from `52cac0b`; production build passed locally). Vercel auto-deploys.
 
 - **2026 intake 2,921 → 4,118** (Jan 1 – Nov 30) in `RESCUE_BY_YEAR` + Wingman; `/annual-reports` chart now says 2026 is partial. Method: case-sheet serials (#37,650 → #41,767). Sources: the new case app's exports (Aug 29–Oct 27, Oct, Nov). Monthly: Aug 487 · Sep 254 · Oct 233 · Nov 223 — Sep/Oct/Nov serial ranges match the app's "Animals admitted" exactly. **Aug 1–20 (#40,571–#40,898) is inferred from serials only**; the app exports hold no records before 21 Aug.
