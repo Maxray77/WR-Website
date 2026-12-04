@@ -16,7 +16,7 @@ export const CONTACT = {
   whatsapp: "https://wa.me/919810029698",
   facebook: "https://www.facebook.com/wildliferescue.india/",
   instagram: "https://www.instagram.com/wildliferescueindia",
-  youtube: "https://www.youtube.com/@wildliferescue341",
+  youtube: "https://www.youtube.com/@wildliferescueindia",
   patreon: "https://www.patreon.com/c/wildliferescuedelhi",
   mapEmbed: "https://maps.google.com/maps?q=Wildlife+Rescue,+C-6/1+Rehmani+Chowk,+Street+No+9,+Wazirabad+Village,+Delhi+110084,+India&z=17&output=embed",
   usFiscalSponsor: {

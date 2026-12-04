@@ -78,7 +78,7 @@ export function OrganizationJsonLd() {
     sameAs: [
       "https://www.facebook.com/wildliferescue.india/",
       "https://www.instagram.com/wildliferescueindia",
-      "https://www.youtube.com/@wildliferescue341",
+      "https://www.youtube.com/@wildliferescueindia",
       "https://en.wikipedia.org/wiki/All_That_Breathes",
     ],
     nonprofitStatus: "NonprofitANBI",
