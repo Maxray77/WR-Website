@@ -222,6 +222,16 @@ RAZORPAY_WEBHOOK_SECRET=...           # Razorpay webhook HMAC secret
 
 ## Current Status
 
+**Last updated by:** Claude Code — 2026-12-04 — **YouTube link fix + Raptor Nest email/Azure work.** `main` = `1a6b504` + this handoff commit.
+
+- **YouTube link → `https://www.youtube.com/@wildliferescueindia`** (`1a6b504`) in `CONTACT.youtube` (`constants.ts`) and JsonLd `sameAs`. The old `@wildliferescue341` is gone from `src/` (it survives only in older handoff notes below). Not eyeballed live (no egress from the cloud container).
+- **Raptor Nest (`Maxray77/raptor-nest`), pushed to its `main`, which auto-deploys to Azure Web App `raptornest`:**
+  - `3069aa3` — Azure **Failed / Quarantined / FilteredSpam** reports are now recorded; **2 in a row with no delivery between → contact marked `bounced`** (`handleFailedDelivery` in `web/src/lib/email/events.ts`, called from `web/src/app/api/acs/events/route.ts`). Bounced/Suppressed still stop after 1. Counts only from now (earlier failures were log-only). Newsletters only. tsc + eslint clean; not tested with a live Azure report. Deploy run was in progress at handoff — check GitHub Actions.
+  - `b4a122a` — case logs: **ACS sending-limit case 2611270030003531 ARCHIVED** (limits stay 30/min, 100/hr; re-apply after 1,000+ sends in 30 days with failures < 2%, was 2.04%). **Grant transfer to `nadeem@raptorrescue.org` complete**; activation pending; asked Alejandro whether the credit lands on a new Sponsorship subscription or existing `35e7f46b…` — **don't reply "Resolved" until that's answered and credit shows.**
+- **Still open:** the four schools' photos (21 images) for `/education-outreach` — REMIND THE USER.
+
+---
+
 **Last updated by:** Claude Code — 2026-12-02 — **`/financials` table fix + Raptor Nest push.** `main` = `480ed49` + this handoff commit (pushed, Vercel auto-deploys).
 
 - **`/financials` section bands now span the FY 2025-26 column** (`480ed49`). The teal-light heading rows (INCOME, EXPENDITURE…) had a hardcoded `colSpan={6}`; adding FY 2025-26 made 7 columns. Now `colSpan={FINANCIAL_YEARS.length + 1}`, so future years stay covered. Not previewed in-session (no `node_modules` in the cloud container) — eyeball it live.
