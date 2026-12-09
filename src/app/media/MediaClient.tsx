@@ -837,30 +837,53 @@ export default function MediaClient() {
               </div>
 
               <div className="space-y-3">
-                <div className="bg-white rounded-lg p-4 border border-gray-100">
-                  <p className="text-sm font-semibold text-charcoal">
-                    Hi-Res Photos
-                  </p>
-                  <p className="text-xs text-slate mt-0.5">
-                    Rescue operations, team portraits, species close-ups
-                  </p>
-                </div>
-                <div className="bg-white rounded-lg p-4 border border-gray-100">
-                  <p className="text-sm font-semibold text-charcoal">
-                    Logo & Branding
-                  </p>
-                  <p className="text-xs text-slate mt-0.5">
-                    SVG and PNG formats, usage guidelines
-                  </p>
-                </div>
-                <div className="bg-white rounded-lg p-4 border border-gray-100">
-                  <p className="text-sm font-semibold text-charcoal">
-                    Fact Sheet
-                  </p>
-                  <p className="text-xs text-slate mt-0.5">
-                    Key stats, timeline, and organization background
-                  </p>
-                </div>
+                {[
+                  {
+                    title: "Organisation Profile (PDF)",
+                    sub: "Registrations, history, intake figures, finances and recognition",
+                    href: "/csr/wildlife-rescue-csr-profile.pdf",
+                    download: true,
+                  },
+                  {
+                    title: "Logo — dark (PNG)",
+                    sub: "For light backgrounds",
+                    href: "/logo-black.png",
+                    download: true,
+                  },
+                  {
+                    title: "Logo — light (PNG)",
+                    sub: "For dark backgrounds",
+                    href: "/logo-white.png",
+                    download: true,
+                  },
+                  {
+                    title: "Hi-Res Photos & Footage",
+                    sub: "Rescue, clinic and release images — request by email",
+                    href: "mailto:nadeem@raptorrescue.org?subject=Press%20photo%20request",
+                    download: false,
+                  },
+                ].map((item) => (
+                  <a
+                    key={item.title}
+                    href={item.href}
+                    {...(item.download ? { download: true } : {})}
+                    className="flex items-center justify-between gap-3 bg-white rounded-lg p-4 border border-gray-100 hover:border-teal hover:shadow-sm transition-all group"
+                  >
+                    <span>
+                      <span className="block text-sm font-semibold text-charcoal group-hover:text-teal transition-colors">
+                        {item.title}
+                      </span>
+                      <span className="block text-xs text-slate mt-0.5">
+                        {item.sub}
+                      </span>
+                    </span>
+                    {item.download ? (
+                      <Download size={16} className="text-teal shrink-0" />
+                    ) : (
+                      <ExternalLink size={16} className="text-teal shrink-0" />
+                    )}
+                  </a>
+                ))}
               </div>
             </div>
           </div>

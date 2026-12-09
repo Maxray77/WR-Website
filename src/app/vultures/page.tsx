@@ -72,8 +72,7 @@ const INDIA_VULTURE_SPECIES = [
     statusLabel: "Endangered",
     threats: "Electrocution, diclofenac, pesticide exposure",
     note: "Unique 'dual jeopardy' — threatened on South Asian wintering grounds AND European/Middle Eastern breeding grounds",
-    image: "/vultures/egyptian-vulture.jpg",
-    imageCredit: "J.M.Garg / CC BY-SA 3.0",
+    image: "/species/egyptian-vulture-hero.jpg",
   },
   {
     name: "Cinereous Vulture",

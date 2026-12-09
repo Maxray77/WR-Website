@@ -11,9 +11,9 @@ Tick items off here as they are done, and update the counts in the summary.
 
 | Type | Count | Who unblocks it |
 |---|---|---|
-| A. Missing photos (grey "Photo Placeholder" boxes) | 19 spots on 4 pages, plus 1 stock photo to swap | You — send photos |
-| B. Dead or fake elements (look clickable / real, but aren't) | 4 | Code fix — can be done now |
-| C. "Coming soon" text on live pages | 3 | Code tweak, or you supply content |
+| A. Missing photos (grey "Photo Placeholder" boxes) | 19 spots on 4 pages | You — send photos |
+| B. Dead or fake elements (look clickable / real, but aren't) | 0 left (B1–B3 fixed 2026-12-09; B4 optional) | — |
+| C. "Coming soon" text on live pages | 2 | Code tweak, or you supply content |
 | D. Facts that need confirming | 5 | You / Nadeem / Saud decide |
 | E. Built but hidden, waiting on a decision | 2 | You / Saud decide |
 
@@ -67,19 +67,25 @@ Cases #12674 (manja wing laceration), #12869 (compound wing fracture), #12879 (e
 ### A5. `/species/indian-grey-hornbill` — no photo
 The only species out of 16 with no picture (listing card + detail hero). Data: `src/lib/species-data.ts`.
 
-### A6. `/vultures` — Egyptian Vulture uses a stock photo
+### A6. ✅ DONE 2026-12-09 — `/vultures` Egyptian Vulture uses a stock photo
+Now uses WR's own `public/species/egyptian-vulture-hero.jpg`; the Wikimedia file was deleted.
+
 All 9 vulture cards now have photos (the old "10 placeholders" note in CLAUDE.md is out of date), but they are Wikimedia Commons stock images. The Egyptian Vulture card should use one of your own — you have 12 in `public/species/egyptian-vulture-*.jpg` already, so this can be swapped without new photos if you pick one.
 
 ---
 
 ## B. Dead or fake elements
 
-These look like working features but do nothing, or show something made up. **All four can be fixed now without anything from you.**
+These look like working features but do nothing, or show something made up. **B1–B3 were fixed on 2026-12-09.**
 
-### B1. `/gallery` — clicking a photo opens an empty box
+### B1. ✅ DONE 2026-12-09 — `/gallery` — clicking a photo opens an empty box
+The lightbox now shows the clicked photo full-size.
+
 The lightbox shows "Full-size Photo Placeholder" instead of the photo you clicked. `src/app/gallery/GalleryClient.tsx` line ~155. About a 5-line fix.
 
-### B2. `/videos` — 8 video cards that don't play
+### B2. ✅ DONE 2026-12-09 — `/videos` — 8 video cards that don't play
+The whole "All Videos" grid (and its non-working category pills) was removed. None of the 8 had a verifiable video link: the NewsClick one duplicated the NewsClick interview already in "In Their Own Words", ThePrint only has an article link, and the four WR cards had no clip. **To bring any back:** send the real video URL (ThePrint, The Best of India, DW) or the clip, and it goes into "In Their Own Words" or a clip section.
+
 The "Videos" grid at the bottom of the page has 8 cards with play buttons and durations, but no video and no link behind any of them:
 - How Delhi Brothers Rescue Carnivorous Birds (ThePrint)
 - Wildlife Rescue in Delhi — The Keepers (The Best of India)
@@ -92,7 +98,9 @@ The "Videos" grid at the bottom of the page has 8 cards with play buttons and du
 
 Fix: link the four press videos to their real URLs (you supply, or I look them up), and either attach real clips to the four WR ones or remove them. (The working "Black Kite Rescue — Entangled" clip above is separate and fine.) `VIDEOS` in `src/app/videos/page.tsx`.
 
-### B3. `/media` — Press Kit lists downloads that don't exist
+### B3. ✅ DONE 2026-12-09 — `/media` — Press Kit lists downloads that don't exist
+Now four real links: Organisation Profile PDF (the CSR profile), dark logo PNG, light logo PNG, and "Hi-Res Photos & Footage" as an email request.
+
 "Hi-Res Photos", "Logo & Branding" and "Fact Sheet" are listed under a download icon, but none is a link. Only the "email us" button works. Fix: make the three items real downloads (logo files and a fact sheet can be built from what's in the repo), or reword the box as "Email us for the press kit". `src/app/media/MediaClient.tsx` line ~816.
 
 ### B4. `/egyptian-vultures` — 9 video captions are stand-in wording
@@ -104,7 +112,6 @@ Written as placeholders when the flight videos were added (e.g. "An Egyptian Vul
 
 | Page | Text | Option |
 |---|---|---|
-| `/species` | "…and many others. Detailed profiles coming soon." (lists Red Naped Ibis, Red Wattled Lapwing, Rose Ringed Parakeet, Kingfisher, Pond Heron, Koel, Myna, Green Pigeon, Painted Stork, Peafowl, Brown Fish Owl) | Add profiles one by one, or drop "coming soon" |
 | `/treatments` | "More Treatments & Procedures… Check back for updates on diagnostics, fracture repair, physiotherapy, and flight reconditioning." | Add those treatments (needs photos/videos), or keep as is |
 | `/csr-event-2025` | Event name, venue and exact dates not shown (page says "CSR Exhibition / New Delhi / December 2025"); video section hidden until videos are sent | You supply name, venue, dates, videos |
 
@@ -145,11 +152,11 @@ The disclaimer on emailed donation receipts is standard wording that the CA has 
 ## To-do list
 
 ### Can be done now (code only — say the word)
-- [ ] **B1** Fix the `/gallery` lightbox so it shows the photo
-- [ ] **B2** Link the 4 press videos on `/videos`; remove or replace the 4 dead WR cards
-- [ ] **B3** Turn the `/media` press kit into real downloads (logo pack + fact sheet), or reword it
-- [ ] **A6** Swap the `/vultures` Egyptian Vulture stock photo for one of your own (pick one of the 12)
-- [ ] **C** Remove "coming soon" wording from `/species` (if you'd rather not promise profiles)
+- [x] **B1** Fix the `/gallery` lightbox so it shows the photo
+- [x] **B2** Link the 4 press videos on `/videos`; remove or replace the 4 dead WR cards
+- [x] **B3** Turn the `/media` press kit into real downloads (logo pack + fact sheet), or reword it
+- [x] **A6** Swap the `/vultures` Egyptian Vulture stock photo for one of your own (pick one of the 12)
+- [x] **C** Remove "coming soon" wording from `/species` (if you'd rather not promise profiles)
 
 ### Needs photos from you (send as a zip)
 - [ ] **A1** Conditions: cut wounds, fractures, orphans, other conditions — 2+ photos each (8+)

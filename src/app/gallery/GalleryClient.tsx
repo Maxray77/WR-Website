@@ -151,8 +151,15 @@ export default function GalleryClient() {
             className="bg-white rounded-2xl overflow-hidden max-w-3xl w-full max-h-[90vh] flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="aspect-[4/3] bg-gradient-to-br from-teal-light to-teal/10 flex items-center justify-center">
-              <p className="text-slate">Full-size Photo Placeholder</p>
+            <div className="relative w-full h-[60vh] bg-charcoal">
+              <Image
+                src={lightboxPhoto.src}
+                alt={lightboxPhoto.title}
+                fill
+                sizes="(max-width: 768px) 100vw, 768px"
+                className="object-contain"
+                priority
+              />
             </div>
             <div className="p-6">
               <span
