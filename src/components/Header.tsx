@@ -61,6 +61,7 @@ const NAV_ITEMS: NavItem[] = [
     children: [
       { href: "/contact", label: "Contact Us" },
       { href: "/education-outreach", label: "Education & Outreach" },
+      { href: "/csr-event-2025", label: "CSR Event 2025" },
       { href: "/report-tagged-bird", label: "Report a Tagged Bird" },
       { href: "/donate", label: "Donate" },
     ],

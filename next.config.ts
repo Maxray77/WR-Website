@@ -28,6 +28,8 @@ const nextConfig: NextConfig = {
       "public/facility/*.mp4",
       "public/facility/*.mov",
       "public/egyptian-vultures/**/*",
+      "public/csr-event-2025/*.mp4",
+      "public/csr-event-2025/*.mov",
     ],
   },
 
