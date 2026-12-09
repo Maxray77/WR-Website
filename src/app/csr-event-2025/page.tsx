@@ -251,6 +251,12 @@ export default function CsrEvent2025Page() {
           </div>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
             <Link
+              href="/csr"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-teal text-white font-bold rounded-full hover:bg-teal-dark transition-colors"
+            >
+              CSR Partnership Kit <ArrowRight size={16} />
+            </Link>
+            <Link
               href="/annual-reports"
               className="inline-flex items-center gap-2 px-5 py-2.5 bg-teal-light text-teal-dark font-bold rounded-full hover:bg-teal hover:text-white transition-colors"
             >
@@ -273,8 +279,8 @@ export default function CsrEvent2025Page() {
             Missed Us at the Booth?
           </h2>
           <p className="mt-3 text-white/80">
-            Download our brochure or get in touch to talk about a CSR
-            partnership.
+            See our CSR partnership kit, download our brochure, or get in
+            touch to talk about a CSR partnership.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <a
@@ -286,6 +292,13 @@ export default function CsrEvent2025Page() {
               <FileText size={18} />
               CSR Brochure (PDF)
             </a>
+            <Link
+              href="/csr"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-white/10 hover:bg-white/20 text-white font-bold rounded-full transition-colors border border-white/20"
+            >
+              CSR Partnership Kit
+              <ArrowRight size={18} />
+            </Link>
             <Link
               href="/contact"
               className="inline-flex items-center gap-2 px-6 py-3 bg-white/10 hover:bg-white/20 text-white font-bold rounded-full transition-colors border border-white/20"

@@ -51,6 +51,7 @@ const FOOTER_SECTIONS: { title: string; links: FooterLink[] }[] = [
       { href: "/donate", label: "Donate" },
       { href: "/contact", label: "Contact Us" },
       { href: "/education-outreach", label: "Education & Outreach" },
+      { href: "/csr", label: "CSR Partnerships" },
       { href: "/csr-event-2025", label: "CSR Event 2025" },
       { href: "/report-tagged-bird", label: "Report a Tagged Bird" },
     ],
