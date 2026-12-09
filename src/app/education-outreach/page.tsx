@@ -22,7 +22,7 @@ import { EDU_SESSIONS, EDU_TOTALS, LATEST_SESSION } from "@/lib/education-data";
 export const metadata: Metadata = {
   title: "Education & Outreach — Teaching Delhi's Children About Wildlife",
   description:
-    "Wildlife Rescue's school education programme has taught children at seven Delhi schools about the environment, urban wildlife, and the dangers of manja (glass-coated kite string). See photos and children's drawings from every session.",
+    "Wildlife Rescue's school education programme has taught children at seven Delhi schools and a community learning centre about the environment, urban wildlife, and the dangers of manja (glass-coated kite string). See photos and children's drawings from every session.",
   alternates: { canonical: "/education-outreach" },
 };
 
@@ -78,7 +78,7 @@ export default function EducationOutreachPage() {
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3 text-sm">
             <span className="inline-flex items-center gap-2 bg-white/10 border border-white/15 rounded-full px-4 py-1.5">
-              <School size={15} className="text-amber-light" /> {EDU_TOTALS.schools} Delhi schools
+              <School size={15} className="text-amber-light" /> {EDU_TOTALS.schools} Delhi schools + {EDU_TOTALS.community} community centre
             </span>
             <span className="inline-flex items-center gap-2 bg-white/10 border border-white/15 rounded-full px-4 py-1.5">
               <Calendar size={15} className="text-amber-light" /> {EDU_TOTALS.firstDate} &ndash; {EDU_TOTALS.latestDate}
@@ -106,8 +106,8 @@ export default function EducationOutreachPage() {
             took the same lesson into{" "}
             <strong className="text-charcoal">
               {EDU_TOTALS.schools} schools across Delhi
-            </strong>
-            , taught in English and Hindi, and every session ended the same way:
+            </strong>{" "}
+            and a community learning centre for underprivileged children, taught in English and Hindi, and every session ended the same way:
             a drawing contest in which the children put back what they had just
             learned.
           </p>
@@ -142,7 +142,7 @@ export default function EducationOutreachPage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             title="Where We Have Taught"
-            subtitle="The same lesson, school by school. Newest first."
+            subtitle="The same lesson, school by school and beyond the classroom. Newest first."
           />
 
           <ol className="mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -151,11 +151,18 @@ export default function EducationOutreachPage() {
                 key={sn.slug}
                 className="bg-white rounded-xl border border-gray-100 p-5 flex items-start gap-3"
               >
-                <School size={20} className="text-teal shrink-0 mt-0.5" />
+                {sn.kind === "community" ? (
+                  <Users size={20} className="text-amber shrink-0 mt-0.5" />
+                ) : (
+                  <School size={20} className="text-teal shrink-0 mt-0.5" />
+                )}
                 <div>
                   <h3 className="font-bold text-charcoal text-sm leading-snug font-[family-name:var(--font-poppins)]">
                     {sn.school}
                   </h3>
+                  {sn.kind === "community" && (
+                    <span className="block text-xs text-amber font-semibold mt-0.5">Community session</span>
+                  )}
                   <time dateTime={sn.dateISO} className="block text-xs text-slate mt-1">
                     {sn.date}
                   </time>
@@ -205,6 +212,9 @@ export default function EducationOutreachPage() {
                   <time dateTime={sn.dateISO} className="text-sm text-slate">
                     {sn.date}
                   </time>
+                  {sn.setting && (
+                    <p className="basis-full text-sm text-slate">{sn.setting}</p>
+                  )}
                 </header>
 
                 {sn.photos.length > 0 && (
@@ -217,6 +227,7 @@ export default function EducationOutreachPage() {
                           fill
                           sizes="(max-width: 640px) 50vw, 33vw"
                           className="object-cover transition-transform duration-300 group-hover:scale-105"
+                          style={ph.position ? { objectPosition: ph.position } : undefined}
                         />
                       </div>
                     ))}
@@ -240,7 +251,7 @@ export default function EducationOutreachPage() {
                           />
                         </div>
                         <figcaption className="px-4 py-2.5 text-xs text-slate italic border-t border-gray-100">
-                          {["First place", "Second place", "Third place"][i] ??
+                          {(sn.unranked ? undefined : ["First place", "Second place", "Third place"][i]) ??
                             "Contest entry"}{" "}
                           &mdash; {sn.school}
                         </figcaption>

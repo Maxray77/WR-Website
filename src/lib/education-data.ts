@@ -3,7 +3,8 @@
  *
  * Powers /education-outreach. Wildlife Rescue ran the same bilingual
  * (English/Hindi) curriculum at seven Delhi schools between June and
- * September 2026 — presentation, then an in-class drawing contest.
+ * September 2026, then at Chintan's learning centre for underprivileged
+ * children in October — presentation, then a drawing contest.
  *
  * MEDIA RULES, applied to every session and not to be relaxed:
  *  - Faces are blurred in all photographs. See scripts/prep-school-media.py.
@@ -12,11 +13,21 @@
  * Add a new school by dropping an entry into EDU_SESSIONS, newest first.
  */
 
-export type EduImage = { src: string; alt: string };
+export type EduImage = {
+  src: string;
+  alt: string;
+  /** CSS object-position for the 4:3 tile, for portrait photos. */
+  position?: string;
+};
 
 export type EduSession = {
   slug: string;
+  /** Name of the school or centre. */
   school: string;
+  /** "school" (default) or a community session outside a school. */
+  kind?: "school" | "community";
+  /** Short context line shown under the name, e.g. the host organisation. */
+  setting?: string;
   /** Display date, e.g. "7 September 2026". */
   date: string;
   dateISO: string;
@@ -24,10 +35,30 @@ export type EduSession = {
   photos: EduImage[];
   /** Contest drawings, winners first where placings were awarded. */
   drawings: EduImage[];
+  /** True when the drawings carry no First/Second/Third placings. */
+  unranked?: boolean;
 };
 
 /** Every school visited, newest first. */
 export const EDU_SESSIONS: EduSession[] = [
+  {
+    slug: "chintan",
+    school: "Chintan Learning Centre",
+    kind: "community",
+    setting: "Nizamuddin · a session with Chintan, a Delhi NGO working with underprivileged children",
+    date: "7 October 2026",
+    dateISO: "2026-10-07",
+    photos: [
+      { src: "/education/chintan/chintan-01.jpg", position: "center 25%", alt: "A Wildlife Rescue educator presenting a slide titled “Villain #1: The Invisible Blade” about manja to children at Chintan's learning centre" },
+      { src: "/education/chintan/chintan-02.jpg", alt: "Children seated on the floor of Chintan's learning centre watching a bilingual slide on manja kite string" },
+    ],
+    drawings: [
+      { src: "/education/chintan/chintan-drawing-01.jpg", alt: "First-place drawing split into Good Things and Bad Things: a cage trap instead of a glue mat, and no kite flying because it harms animals and birds" },
+      { src: "/education/chintan/chintan-drawing-02.jpg", alt: "Second-place drawing: avoid flying kites because manja cuts birds' wings, avoid rat poison, avoid glue traps" },
+      { src: "/education/chintan/chintan-drawing-03.jpg", alt: "Third-place drawing: a kite and a spool of manja crossed out beside a tree with a nest and birds in the sky" },
+      { src: "/education/chintan/chintan-drawing-04.jpg", alt: "A child's drawing of two boys flying kites with birds caught in the string, captioned in Hindi “This bird got caught on the kite!”" },
+    ],
+  },
   {
     slug: "navjyoti",
     school: "Nav Jyoti Model School",
@@ -66,7 +97,11 @@ export const EDU_SESSIONS: EduSession[] = [
     date: "1 September 2026",
     dateISO: "2026-09-01",
     photos: [],
-    drawings: [],
+    drawings: [
+      { src: "/education/rama/rama-drawing-01.jpg", alt: "First-place drawing headed “Save Animals”: a bird tangled in kite string on a tree branch, with “Please save snakes” and a glue trap marked “Not paste sticky pad”" },
+      { src: "/education/rama/rama-drawing-02.jpg", alt: "Second-place drawing headed “Save Animal Save Earth”, with “Don't fly kite”, “Don't use glue drops” and “Never disturb a bird home”" },
+      { src: "/education/rama/rama-drawing-03.jpg", alt: "Third-place drawing: a kite crossed out above city buildings, with a potted plant ticked" },
+    ],
   },
   {
     slug: "giggling-toddlers",
@@ -79,10 +114,19 @@ export const EDU_SESSIONS: EduSession[] = [
   {
     slug: "convent-modern-education",
     school: "Convent of Modern Education",
-    date: "12 August 2026",
-    dateISO: "2026-08-12",
-    photos: [],
-    drawings: [],
+    date: "5 August 2026",
+    dateISO: "2026-08-05",
+    photos: [
+      { src: "/education/convent/convent-01.jpg", alt: "A class watching the bilingual Wildlife Rescue slide explaining that manja kite string made of glass or nylon is dangerous to birds" },
+      { src: "/education/convent/convent-02.jpg", alt: "Students facing module 3 of the Wildlife Rescue lesson: “Sticky Danger: Glue Trap — a dangerous trap for everyone”" },
+    ],
+    drawings: [
+      { src: "/education/convent/convent-drawing-01.jpg", alt: "A child's drawing of a boy flying a kite, captioned “Please don't fly kite”, beside a glue trap" },
+      { src: "/education/convent/convent-drawing-02.jpg", alt: "A child's drawing: “Please don't fly kite”, “Don't use rat poison, use mouse trap” and “Don't use glue trap”" },
+      { src: "/education/convent/convent-drawing-03.jpg", alt: "A child's drawing of kite string over a building with drops of blood falling, beside a cage-style mouse trap" },
+      { src: "/education/convent/convent-drawing-04.jpg", alt: "A child's drawing headed “Wildlife Rescue”: a glue trap and a kite crossed out, a cage trap ticked" },
+    ],
+    unranked: true,
   },
   {
     slug: "abc-modern",
@@ -122,9 +166,10 @@ export const EDU_SESSIONS: EduSession[] = [
 
 /** Headline figures, derived so they cannot drift from the data. */
 export const EDU_TOTALS = {
-  schools: EDU_SESSIONS.length,
+  schools: EDU_SESSIONS.filter((s) => (s.kind ?? "school") === "school").length,
+  community: EDU_SESSIONS.filter((s) => s.kind === "community").length,
   firstDate: "June 2026",
-  latestDate: "September 2026",
+  latestDate: "October 2026",
 };
 
 /** The session the page leads with. */

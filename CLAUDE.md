@@ -222,6 +222,16 @@ RAZORPAY_WEBHOOK_SECRET=...           # Razorpay webhook HMAC secret
 
 ## Current Status
 
+**Last updated by:** Claude Code — 2026-12-09 — **`/education-outreach`: three more sessions' media added** (on branch `claude/amazing-thompson-0l823z`, awaiting merge to `main`).
+
+- **NEW Chintan Learning Centre, Nizamuddin — 7 Oct 2026** (date from the children's sheets; the WhatsApp files are dated 9 Oct). A community session with Chintan, a Delhi NGO working with underprivileged children. New `kind: "community"` + `setting` fields on `EduSession`; the page now reads "7 Delhi schools + 1 community centre" and the range runs to October 2026. 2 photos + 4 drawings (1st/2nd/3rd + one entry). Chintan sheets are scanned sideways (rotated 90° CW before prep) and have a 4-line NAME/CLASS/ROLL/DATE block; the children's own school names (DPS, MCD, etc.) were also whited out. Dropped: the group selfie (~30 children's faces) and the overhead drawing shot (heavy smearing + name fields on sheets).
+- **Convent of Modern Education — date corrected 12 Aug → 5 Aug 2026** (zip + photo filenames). 2 back-of-room photos + 4 drawings. These drawings have **no placings**, so new `unranked: true` captions them "Contest entry".
+- **Rama Public Sr. Sec. School (1 Sep 2026, class 3)** — 3 drawings (1st/2nd/3rd) only. **Both photos were front-facing with 60–80 children's faces and ID lanyards — not used.** If back-of-room shots exist, ask for them.
+- New `EduImage.position` (object-position) for portrait photos in the 4:3 tiles. Box files: `scripts/face-blur-boxes-{convent,chintan}.json`. Every output was eye-checked.
+- **Still awaiting:** ABC Modern School and Giggling Toddler's School media. REMIND THE USER.
+
+---
+
 **Last updated by:** Claude Code — 2026-12-09 — **`/financials` trimmed to 5 years (FY 2021-22 → FY 2025-26)** at the user's request; FY 2020-21 removed from the table, the per-year spending tabs (`EXPENDITURE_BY_YEAR`), footnotes and USD-rate note. Headline stat "2x cash donations growth" → **"1.9x" (FY 2021-22 → FY 2025-26: ₹22.65L → ₹43.12L)**; 5-year fixed-asset additions **₹55,77,870**. Downloads rebuilt as `public/annual-reports/wr-financials-5yr.{pdf,xlsx}` (Excel = old file minus column B, every figure checked equal; PDF regenerated with reportlab in the same style); `-6yr` files deleted. **Rolling rule:** when FY 2026-27 is added, drop the oldest year again so the page stays at five.
 
 ---
