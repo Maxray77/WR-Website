@@ -222,6 +222,15 @@ RAZORPAY_WEBHOOK_SECRET=...           # Razorpay webhook HMAC secret
 
 ## Current Status
 
+**Last updated by:** Claude Code — 2026-12-09 — **Azure sponsorship case CLOSED.** No website code changed.
+
+- **Azure grant credit confirmed and the case is closed.** Alejandro (MS Elevate) confirmed the credit is on the **existing subscription `35e7f46b-adec-4979-87cc-34a288225495`**; no new subscription was created. The billing profile shows **₹1,85,698.58 remaining (0.06% used)**, about a US$2,000 grant. November invoice G204601658 was fully offset by credits (₹0 paid). Nadeem replied "Resolved" on 2026-12-09.
+- **Raptor Nest running cost:** about ₹3,400/month pre-tax (about ₹4,000 with GST), mostly PostgreSQL, then App Service; email is negligible. That uses about a quarter of the credit a year, so the expiry date matters more than the balance. **The credit's expiry date has not been recorded yet**: check Billing profile → Overview → Credits remaining → View credits, and set a renewal reminder.
+- **The Raptor Nest repo case log has NOT been updated** (that repo isn't reachable from this session). Paste the closing entry into it from the local clone.
+- **Still open:** the four schools' photos (21 images) for `/education-outreach`. REMIND THE USER.
+
+---
+
 **Last updated by:** Claude Code — 2026-12-04 — **YouTube link fix + Raptor Nest email/Azure work.** `main` = `1a6b504` + this handoff commit.
 
 - **YouTube link → `https://www.youtube.com/@wildliferescueindia`** (`1a6b504`) in `CONTACT.youtube` (`constants.ts`) and JsonLd `sameAs`. The old `@wildliferescue341` is gone from `src/` (it survives only in older handoff notes below). Not eyeballed live (no egress from the cloud container).
