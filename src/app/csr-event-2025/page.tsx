@@ -22,6 +22,11 @@ import {
 const TITLE = `Wildlife Rescue at a CSR Exhibition, ${CSR_EVENT.city} | ${CSR_EVENT.month}`;
 const DESCRIPTION = `Wildlife Rescue took a booth at a corporate social responsibility exhibition in ${CSR_EVENT.city} in ${CSR_EVENT.month}, meeting CSR teams and sharing our raptor rescue work and the story behind All That Breathes.`;
 
+// The first photo is featured in "What Visitors Saw"; the gallery shows the rest.
+// Gallery uses 3 columns when the count divides by 3, otherwise a 2-column grid,
+// so no row is left with a lone photo.
+const GALLERY_PHOTOS = CSR_EVENT_PHOTOS.slice(1);
+
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
@@ -158,8 +163,12 @@ export default function CsrEvent2025Page() {
             title="Scenes from the Booth"
             subtitle={`${CSR_EVENT.city}, ${CSR_EVENT.month}.`}
           />
-          <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {CSR_EVENT_PHOTOS.map((photo) => (
+          <div
+            className={`mt-10 grid sm:grid-cols-2 gap-4 ${
+              GALLERY_PHOTOS.length % 3 === 0 ? "lg:grid-cols-3" : "max-w-5xl mx-auto"
+            }`}
+          >
+            {GALLERY_PHOTOS.map((photo) => (
               <figure
                 key={photo.src}
                 className="group rounded-xl overflow-hidden bg-white border border-gray-100 hover:shadow-lg transition-shadow"
@@ -169,7 +178,7 @@ export default function CsrEvent2025Page() {
                     src={photo.src}
                     alt={photo.alt}
                     fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 40vw"
                     className="object-cover group-hover:scale-[1.02] transition-transform duration-500"
                   />
                 </div>
