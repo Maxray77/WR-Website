@@ -104,14 +104,6 @@ export const EDU_SESSIONS: EduSession[] = [
     ],
   },
   {
-    slug: "giggling-toddlers",
-    school: "Giggling Toddler's School",
-    date: "20 August 2026",
-    dateISO: "2026-08-20",
-    photos: [],
-    drawings: [],
-  },
-  {
     slug: "convent-modern-education",
     school: "Convent of Modern Education",
     date: "5 August 2026",
@@ -133,8 +125,28 @@ export const EDU_SESSIONS: EduSession[] = [
     school: "ABC Modern School",
     date: "28 July 2026",
     dateISO: "2026-07-28",
-    photos: [],
-    drawings: [],
+    photos: [
+      { src: "/education/abc/abc-01.jpg", alt: "Students at ABC Modern School watching the bilingual Wildlife Rescue slide “What is glue trap? A trap that catches rats and insects”" },
+    ],
+    drawings: [
+      { src: "/education/abc/abc-drawing-01.jpg", alt: "First-place pencil drawing of a bird in flight" },
+      { src: "/education/abc/abc-drawing-02.jpg", alt: "Second-place drawing of a curled-up cat in orange crayon" },
+      { src: "/education/abc/abc-drawing-03.jpg", alt: "Third-place drawing of a house, a tree and a river beneath brown mountains, with birds in the sky" },
+    ],
+  },
+  {
+    slug: "giggling-toddlers",
+    school: "Giggling Toddler's School",
+    date: "21 July and 3 August 2026",
+    dateISO: "2026-07-21",
+    photos: [
+      { src: "/education/giggling-toddlers/gt-01.jpg", alt: "Students at Giggling Toddler's School watching the Wildlife Rescue slide on manja: kite strings made of glass or nylon are dangerous to birds" },
+    ],
+    drawings: [
+      { src: "/education/giggling-toddlers/gt-drawing-01.jpg", alt: "First-place drawing of a yellow bird perched on a branch" },
+      { src: "/education/giggling-toddlers/gt-drawing-02.jpg", alt: "Second-place drawing of a yellow bird on a flowering branch beneath blue clouds" },
+      { src: "/education/giggling-toddlers/gt-drawing-03.jpg", alt: "Third-place drawing of a yellow bird with grey wings on a branch" },
+    ],
   },
   {
     slug: "infinity",

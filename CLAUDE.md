@@ -222,13 +222,14 @@ RAZORPAY_WEBHOOK_SECRET=...           # Razorpay webhook HMAC secret
 
 ## Current Status
 
-**Last updated by:** Claude Code — 2026-12-09 — **`/education-outreach`: three more sessions' media added** (on branch `claude/amazing-thompson-0l823z`, awaiting merge to `main`).
+**Last updated by:** Claude Code — 2026-12-09 — **`/education-outreach`: media added for Chintan, Convent, Rama, ABC Modern and Giggling Toddler's** (on branch `claude/amazing-thompson-0l823z`, awaiting merge to `main`).
 
 - **NEW Chintan Learning Centre, Nizamuddin — 7 Oct 2026** (date from the children's sheets; the WhatsApp files are dated 9 Oct). A community session with Chintan, a Delhi NGO working with underprivileged children. New `kind: "community"` + `setting` fields on `EduSession`; the page now reads "7 Delhi schools + 1 community centre" and the range runs to October 2026. 2 photos + 4 drawings (1st/2nd/3rd + one entry). Chintan sheets are scanned sideways (rotated 90° CW before prep) and have a 4-line NAME/CLASS/ROLL/DATE block; the children's own school names (DPS, MCD, etc.) were also whited out. Dropped: the group selfie (~30 children's faces) and the overhead drawing shot (heavy smearing + name fields on sheets).
 - **Convent of Modern Education — date corrected 12 Aug → 5 Aug 2026** (zip + photo filenames). 2 back-of-room photos + 4 drawings. These drawings have **no placings**, so new `unranked: true` captions them "Contest entry".
 - **Rama Public Sr. Sec. School (1 Sep 2026, class 3)** — 3 drawings (1st/2nd/3rd) only. **Both photos were front-facing with 60–80 children's faces and ID lanyards — not used.** If back-of-room shots exist, ask for them.
 - New `EduImage.position` (object-position) for portrait photos in the 4:3 tiles. Box files: `scripts/face-blur-boxes-{convent,chintan}.json`. Every output was eye-checked.
-- **Still awaiting:** ABC Modern School and Giggling Toddler's School media. REMIND THE USER.
+- **ABC Modern School (28 Jul 2026) + Giggling Toddler's School (21 Jul and 3 Aug 2026; was wrongly 20 Aug)** — added later the same day. Each has 1 back-of-room photo (ABC: glue-trap slide; Giggling: manja slide) + 3 drawings (1st/2nd/3rd). **Not used:** ABC's front-facing class photo and overhead drawing shot; Giggling's two front-facing class photos (the "winners line-up" photo was not in the zip). A pasted Rama overhead photo was tried and **dropped** (needed ~20 blurs, smeared half the frame). Box files: `scripts/face-blur-boxes-{abc,gt}.json`.
+- **All seven schools + Chintan now have media on `/education-outreach`.** Rama is drawings only. The outstanding school-media reminder is CLOSED.
 
 ---
 
