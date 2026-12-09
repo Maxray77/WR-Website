@@ -1,6 +1,6 @@
 // Where Your Money Goes — expenditure breakdown by financial year.
 // Source: Audited consolidated financial statements (A. Rehman & Associates, CAs)
-// FY 2020-21 & FY 2021-22 figures reconstructed from the audited I&E A/c.
+// FY 2021-22 figures reconstructed from the audited I&E A/c.
 // FY 2022-23, 2023-24, 2024-25 totals from the 5-year consolidated summary;
 // FY 2025-26 from the audited consolidated I&E A/c (Excel, dated 15/10/2026);
 // detailed line-item breakdowns pending typed-up source data.
@@ -290,51 +290,6 @@ export const EXPENDITURE_BY_YEAR: YearExpenditure[] = [
           { name: "Repair & Vehicle Maintenance", amount: 26090 },
           { name: "Staff Welfare & Travel (hospitality, welfare, tour)", amount: 102786 },
           { name: "Depreciation & Miscellaneous", amount: 110405 },
-        ],
-      },
-    ],
-  },
-  {
-    fy: "2020-21",
-    label: "FY 2020-21",
-    totalIncome: 2117859,
-    totalExpenditure: 1879862,
-    surplus: 231997,
-    capex: 280435,
-    heads: [
-      {
-        name: "Wages, Salaries & Honorarium",
-        amount: 824896,
-        color: "bg-teal",
-      },
-      {
-        name: "Food for Birds",
-        amount: 356057,
-        color: "bg-amber",
-      },
-      {
-        name: "Rescue & Release Logistics",
-        amount: 57636,
-        color: "bg-success",
-      },
-      {
-        name: "Medicine, Service Charges & Direct Hospital Expenses",
-        amount: 94085,
-        color: "bg-danger",
-        subItems: [
-          { name: "Medicine for Birds", amount: 94085 },
-        ],
-      },
-      {
-        name: "Other Operational Expenses",
-        amount: 266753,
-        color: "bg-slate",
-        subItems: [
-          { name: "Audit & Professional Fees", amount: 29500 },
-          { name: "Office & Utilities (rent, power, phone, insurance, bank, stationery, postage, accounting)", amount: 156761 },
-          { name: "Repair & Vehicle Maintenance", amount: 26000 },
-          { name: "Staff Welfare & Travel (hospitality, conveyance)", amount: 8115 },
-          { name: "Depreciation & Miscellaneous", amount: 46377 },
         ],
       },
     ],

@@ -222,6 +222,10 @@ RAZORPAY_WEBHOOK_SECRET=...           # Razorpay webhook HMAC secret
 
 ## Current Status
 
+**Last updated by:** Claude Code — 2026-12-09 — **`/financials` trimmed to 5 years (FY 2021-22 → FY 2025-26)** at the user's request; FY 2020-21 removed from the table, the per-year spending tabs (`EXPENDITURE_BY_YEAR`), footnotes and USD-rate note. Headline stat "2x cash donations growth" → **"1.9x" (FY 2021-22 → FY 2025-26: ₹22.65L → ₹43.12L)**; 5-year fixed-asset additions **₹55,77,870**. Downloads rebuilt as `public/annual-reports/wr-financials-5yr.{pdf,xlsx}` (Excel = old file minus column B, every figure checked equal; PDF regenerated with reportlab in the same style); `-6yr` files deleted. **Rolling rule:** when FY 2026-27 is added, drop the oldest year again so the page stays at five.
+
+---
+
 **Last updated by:** Claude Code — 2026-12-09 — **Azure sponsorship case CLOSED.** No website code changed.
 
 - **NEW page `/csr-event-2025`** — WR's booth at a CSR exhibition in New Delhi, December 2025. Hero → "What Visitors Saw" → 5-photo gallery → videos section (hidden until `CSR_EVENT_VIDEOS` has entries) → CSR registrations (CSR-1/80G/12A/FCRA from `CONTACT.registrations`) → brochure + contact CTA. Data in `src/lib/csr-event-data.ts`; photos in `public/csr-event-2025/` (1600px, ~250 KB each). Linked from header + footer "Get Involved" and the sitemap; `next.config.ts` excludes `public/csr-event-2025/*.mp4|*.mov` from function tracing. **Event name, venue and exact dates not yet supplied** — fill `CSR_EVENT.name/venue/dates` (the page shows "CSR Exhibition" / "New Delhi" / "December 2025" until then). **No person is named** in captions. User will send more photos and videos. **Merged to `main` 2026-12-09** (fast-forward to `d342dc7`, together with `/csr`; tsc clean, Vercel auto-deploys).
