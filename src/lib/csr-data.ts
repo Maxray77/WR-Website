@@ -4,6 +4,14 @@
  * also served as /csr/wildlife-rescue-csr-profile.pdf. Keep the two in step.
  */
 
+/** CSR enquiries go to Nadeem directly (his own line, not the rescue helpline). */
+export const CSR_CONTACT = {
+  name: "Nadeem Shehzad",
+  role: "Co-Founder and Secretary",
+  email: "nadeem@raptorrescue.org",
+  phone: "+91 98106 39698",
+};
+
 export const CSR_PROFILE_PDF = "/csr/wildlife-rescue-csr-profile.pdf";
 
 export const CSR_HEADLINE_STATS = [

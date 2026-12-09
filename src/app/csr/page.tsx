@@ -10,10 +10,10 @@ import {
   Stethoscope,
 } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
-import { CONTACT } from "@/lib/constants";
 import {
   CSR_ELIGIBILITY,
   CSR_EQUIPMENT,
+  CSR_CONTACT,
   CSR_EV_STATS,
   CSR_FINANCE_NOTE,
   CSR_FINANCES,
@@ -67,7 +67,7 @@ export default function CsrPage() {
             <ShieldCheck size={16} className="text-amber-light" /> CSR partnership kit
           </span>
           <h1 className="mt-6 text-4xl sm:text-5xl lg:text-6xl font-bold font-[family-name:var(--font-poppins)] leading-tight">
-            A hospital for Delhi&apos;s wild birds
+            Delhi&apos;s dedicated hospital for birds of prey and wild birds
           </h1>
           <p className="mt-4 text-lg text-white/85 max-w-3xl">
             Wildlife Rescue, Wazirabad, Delhi. A registered charitable trust since 2010, eligible to
@@ -83,7 +83,7 @@ export default function CsrPage() {
               <Download size={18} /> Download CSR profile (PDF, 8 pages)
             </a>
             <a
-              href={`mailto:${CONTACT.email}?subject=CSR%20partnership`}
+              href={`mailto:${CSR_CONTACT.email}?subject=CSR%20partnership`}
               className="inline-flex items-center gap-2 px-6 py-3 border-2 border-white/70 font-bold rounded-full hover:bg-white hover:text-teal-dark transition-colors"
             >
               <Mail size={18} /> Talk to us
@@ -447,20 +447,20 @@ export default function CsrPage() {
           </h2>
           <p className="mt-4 text-white/85">
             If you are interested, we will submit a formal proposal with a detailed budget, work plan and
-            monitoring framework. Write to Nadeem Shehzad, Co-Founder and Secretary.
+            monitoring framework. Contact {CSR_CONTACT.name}, {CSR_CONTACT.role}.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <a
-              href={`mailto:${CONTACT.email}?subject=CSR%20partnership`}
+              href={`mailto:${CSR_CONTACT.email}?subject=CSR%20partnership`}
               className="inline-flex items-center gap-2 px-6 py-3 bg-amber text-charcoal font-bold rounded-full hover:bg-amber-light transition-colors"
             >
-              <Mail size={18} /> {CONTACT.email}
+              <Mail size={18} /> {CSR_CONTACT.email}
             </a>
             <a
-              href={`tel:${CONTACT.phone.replace(/\s/g, "")}`}
+              href={`tel:${CSR_CONTACT.phone.replace(/\s/g, "")}`}
               className="inline-flex items-center gap-2 px-6 py-3 border-2 border-white/70 font-bold rounded-full hover:bg-white hover:text-teal-dark transition-colors"
             >
-              <Phone size={18} /> {CONTACT.phone}
+              <Phone size={18} /> {CSR_CONTACT.phone}
             </a>
             <a
               href={CSR_PROFILE_PDF}
