@@ -96,7 +96,9 @@ export const EDU_SESSIONS: EduSession[] = [
     school: "Rama Public Sr. Sec. School",
     date: "1 September 2026",
     dateISO: "2026-09-01",
-    photos: [],
+    photos: [
+      { src: "/education/rama/rama-01.jpg", alt: "Children in Rama Public School uniforms seated on the floor of the computer lab, facing a Wildlife Rescue educator at the front" },
+    ],
     drawings: [
       { src: "/education/rama/rama-drawing-01.jpg", alt: "First-place drawing headed “Save Animals”: a bird tangled in kite string on a tree branch, with “Please save snakes” and a glue trap marked “Not paste sticky pad”" },
       { src: "/education/rama/rama-drawing-02.jpg", alt: "Second-place drawing headed “Save Animal Save Earth”, with “Don't fly kite”, “Don't use glue drops” and “Never disturb a bird home”" },

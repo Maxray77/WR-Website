@@ -229,7 +229,8 @@ RAZORPAY_WEBHOOK_SECRET=...           # Razorpay webhook HMAC secret
 - **Rama Public Sr. Sec. School (1 Sep 2026, class 3)** — 3 drawings (1st/2nd/3rd) only. **Both photos were front-facing with 60–80 children's faces and ID lanyards — not used.** If back-of-room shots exist, ask for them.
 - New `EduImage.position` (object-position) for portrait photos in the 4:3 tiles. Box files: `scripts/face-blur-boxes-{convent,chintan}.json`. Every output was eye-checked.
 - **ABC Modern School (28 Jul 2026) + Giggling Toddler's School (21 Jul and 3 Aug 2026; was wrongly 20 Aug)** — added later the same day. Each has 1 back-of-room photo (ABC: glue-trap slide; Giggling: manja slide) + 3 drawings (1st/2nd/3rd). **Not used:** ABC's front-facing class photo and overhead drawing shot; Giggling's two front-facing class photos (the "winners line-up" photo was not in the zip). A pasted Rama overhead photo was tried and **dropped** (needed ~20 blurs, smeared half the frame). Box files: `scripts/face-blur-boxes-{abc,gt}.json`.
-- **All seven schools + Chintan now have media on `/education-outreach`.** Rama is drawings only. The outstanding school-media reminder is CLOSED.
+- **All seven schools + Chintan now have media on `/education-outreach`.** The outstanding school-media reminder is CLOSED.
+- **Rama back-of-room photo added (`rama-01.jpg`)** — pasted later the same day (the pasted image did land on disk this time). 31 regions blurred (Haar + 19 hand boxes), including the presenter's face per the "faces blurred in all photographs" rule; excludes over a wall poster and two large false positives. Box file: `scripts/face-blur-boxes-rama.json`. Eye-checked.
 
 ---
 
