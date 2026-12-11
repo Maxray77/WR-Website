@@ -7,6 +7,17 @@
 
 ---
 
+## Update 2026-12-11 — Google Analytics & Google for Nonprofits (no code changed)
+
+- **Live GA4 tag `G-FQLSMRBG87`** = property 269947211 in GA account 195320158 "Wildlife Rescue", **owned by maxray77@gmail.com** (not nadeem@raptorrescue.org or nadeemshehzad.wr@gmail.com — neither has any GA access).
+- That property shows **"No data received in past 48 hours" / "No data received from your website yet"**. The tag loads and sends hits, but Consent Mode v2 starts with analytics **denied**, so before "Accept all" only cookieless pings go out (`gcs=G100`), which GA4 does not report. A consented test visit was **not** completed in-session. **To do:** accept cookies on the live site, then check GA4 Realtime; if still empty, debug `src/app/layout.tsx` / `CookieConsent.tsx`. Also consider whether default-denied is wanted (it undercounts real traffic heavily).
+- Recommend adding nadeem@raptorrescue.org as Administrator on property 269947211 so WR's own account can manage it (needed if WR's Ad Grants is activated and linked).
+- WR's Google for Nonprofits (nadeem@raptorrescue.org): Workspace approved on `raptorrescue.org` (300 licences, 4 used), YouTube Nonprofit approved, **Ad Grants and Maps credits not yet activated.**
+- A stream "WR Website" (`G-TC7NVS0PL7`) inside **R3's** GA4 property is unused — nothing on this site sends to it.
+- R3's side of the same session (GA4 + Ad Grants live) is documented in the R3 repo: `docs/handoff.md`.
+
+---
+
 ## What This Site Is
 
 Public-facing website for **Wildlife Rescue**, Delhi, India — the world's largest raptor rescue facility by annual intake. Founded by Mohammad Saud and Nadeem Shehzad in the early 1990s. Registered 2010. Subject of the Oscar-nominated documentary *All That Breathes* (2022, Sundance Grand Jury Prize + Cannes Golden Eye).
