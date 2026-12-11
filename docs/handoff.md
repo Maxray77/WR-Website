@@ -13,6 +13,7 @@
 - That property shows **"No data received in past 48 hours" / "No data received from your website yet"**. The tag loads and sends hits, but Consent Mode v2 starts with analytics **denied**, so before "Accept all" only cookieless pings go out (`gcs=G100`), which GA4 does not report. A consented test visit was **not** completed in-session. **To do:** accept cookies on the live site, then check GA4 Realtime; if still empty, debug `src/app/layout.tsx` / `CookieConsent.tsx`. Also consider whether default-denied is wanted (it undercounts real traffic heavily).
 - Recommend adding nadeem@raptorrescue.org as Administrator on property 269947211 so WR's own account can manage it (needed if WR's Ad Grants is activated and linked).
 - WR's Google for Nonprofits (nadeem@raptorrescue.org): Workspace approved on `raptorrescue.org` (300 licences, 4 used), YouTube Nonprofit approved, **Ad Grants and Maps credits not yet activated.**
+- **WR's Google Ad Grants application is awaiting Google's approval** (as of 11 Dec 2026). When approved: accept the invite, billing profile and T&C as the same person, link GA4 property 269947211 (owner maxray77@gmail.com — add nadeem@raptorrescue.org as admin first), import a donation conversion, and keep audiences/remarketing off. R3's identical setup is documented step by step in the R3 repo's `docs/handoff.md`.
 - A stream "WR Website" (`G-TC7NVS0PL7`) inside **R3's** GA4 property is unused — nothing on this site sends to it.
 - R3's side of the same session (GA4 + Ad Grants live) is documented in the R3 repo: `docs/handoff.md`.
 
