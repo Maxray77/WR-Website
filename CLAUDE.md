@@ -222,6 +222,10 @@ RAZORPAY_WEBHOOK_SECRET=...           # Razorpay webhook HMAC secret
 
 ## Current Status
 
+**Last updated by:** Claude (R3 session) — 2026-12-12 — **US$ now at each financial year's RBI average rate, site-wide.** `USD_RATE_BY_FY` in `src/lib/expenditure-data.ts` (FY 21-22 74.5 · 22-23 80.2 · 23-24 82.8 · 24-25 **84.6** (was 84.5; RBI 84.5756) · 25-26 **88.3** (was ₹92.5 spot of 1 Dec; RBI FY average 88.31, Handbook of Statistics 2025-26 Table 133)). The "Where your money goes" breakdown used a flat ₹84.5 for every year — now uses the selected year's rate. `/financials` US$ lines are **computed from the INR values** (`usdOf()`), no longer hand-typed strings, and the footnote reads the same constant. Downloads (`wr-financials-5yr.*`) are INR-only — unaffected. **Supersedes the 2026-12-01 decision to show FY 2025-26 at the 1 Dec spot rate** (Nadeem chose FY averages for every year on 12 Dec 2026). FY 2021-22 and 2022-23 rates were kept as previously published, not re-verified. R3's site (raptorrescueusa.org `/where-your-gift-goes`) uses the same rates. Add each new FY's average when the RBI Handbook comes out (~July/August).
+
+---
+
 **Last updated by:** Claude Code — 2026-12-09 — **`/education-outreach`: media added for Chintan, Convent, Rama, ABC Modern and Giggling Toddler's** (**merged to `main` 2026-12-09**, fast-forward to `2c304b0`; Vercel auto-deploys).
 
 - **NEW Chintan Learning Centre, Nizamuddin — 7 Oct 2026** (date from the children's sheets; the WhatsApp files are dated 9 Oct). A community session with Chintan, a Delhi NGO working with underprivileged children. New `kind: "community"` + `setting` fields on `EduSession`; the page now reads "7 Delhi schools + 1 community centre" and the range runs to October 2026. 2 photos + 4 drawings (1st/2nd/3rd + one entry). Chintan sheets are scanned sideways (rotated 90° CW before prep) and have a 4-line NAME/CLASS/ROLL/DATE block; the children's own school names (DPS, MCD, etc.) were also whited out. Dropped: the group selfie (~30 children's faces) and the overhead drawing shot (heavy smearing + name fields on sheets).
