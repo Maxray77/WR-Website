@@ -23,17 +23,23 @@ declare global {
 function pushConsent(granted: boolean) {
   if (typeof window === "undefined") return;
   window.dataLayer = window.dataLayer || [];
+  // gtag.js only acts on commands pushed as an `arguments` object (what the
+  // gtag() wrapper does). A plain array like ["consent", "update", {...}] is
+  // silently ignored, which left analytics_storage denied after "Accept all"
+  // and GA4 received no data. Always go through gtag().
+  const gtag: (...args: unknown[]) => void =
+    window.gtag ??
+    function () {
+      // eslint-disable-next-line prefer-rest-params
+      window.dataLayer!.push(arguments);
+    };
   // Google Consent Mode v2 update
-  window.dataLayer.push([
-    "consent",
-    "update",
-    {
-      ad_storage: granted ? "granted" : "denied",
-      ad_user_data: granted ? "granted" : "denied",
-      ad_personalization: granted ? "granted" : "denied",
-      analytics_storage: granted ? "granted" : "denied",
-    },
-  ]);
+  gtag("consent", "update", {
+    ad_storage: granted ? "granted" : "denied",
+    ad_user_data: granted ? "granted" : "denied",
+    ad_personalization: granted ? "granted" : "denied",
+    analytics_storage: granted ? "granted" : "denied",
+  });
 }
 
 function readStoredConsent(): ConsentState | null {
