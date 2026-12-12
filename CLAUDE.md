@@ -222,6 +222,10 @@ RAZORPAY_WEBHOOK_SECRET=...           # Razorpay webhook HMAC secret
 
 ## Current Status
 
+**Last updated by:** Claude (R3 session) — 2026-12-12 (later) — **`/annual-reports` species count 138 → "106+"** (Nadeem's instruction; matches `/species`, JsonLd and Wingman). The expand button now reads "View the full intake list" (the list itself still has 138 names, including duplicates and non-species entries). **TO DO — REMIND NADEEM every session: confirm the exact number of species rescued**, then update every "106+" here and `PARTNER.speciesCount` on raptorrescueusa.org.
+
+---
+
 **Last updated by:** Claude (R3 session) — 2026-12-12 — **US$ now at each financial year's RBI average rate, site-wide.** `USD_RATE_BY_FY` in `src/lib/expenditure-data.ts` (FY 21-22 74.5 · 22-23 80.2 · 23-24 82.8 · 24-25 **84.6** (was 84.5; RBI 84.5756) · 25-26 **88.3** (was ₹92.5 spot of 1 Dec; RBI FY average 88.31, Handbook of Statistics 2025-26 Table 133)). The "Where your money goes" breakdown used a flat ₹84.5 for every year — now uses the selected year's rate. `/financials` US$ lines are **computed from the INR values** (`usdOf()`), no longer hand-typed strings, and the footnote reads the same constant. Downloads (`wr-financials-5yr.*`) are INR-only — unaffected. **Supersedes the 2026-12-01 decision to show FY 2025-26 at the 1 Dec spot rate** (Nadeem chose FY averages for every year on 12 Dec 2026). FY 2021-22 and 2022-23 rates were kept as previously published, not re-verified. R3's site (raptorrescueusa.org `/where-your-gift-goes`) uses the same rates. Add each new FY's average when the RBI Handbook comes out (~July/August).
 
 ---

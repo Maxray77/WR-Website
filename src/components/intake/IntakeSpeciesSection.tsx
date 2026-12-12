@@ -65,7 +65,7 @@ export default function IntakeSpeciesSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           title="Who We Rescue"
-          subtitle={`From iconic raptors to common urban birds — ${SPECIES_BREAKDOWN.length} distinct species across 17 years.`}
+          subtitle={`From iconic raptors to common urban birds — 106+ species across 17 years.`}
         />
 
         {/* Lead paragraph */}
@@ -127,7 +127,7 @@ export default function IntakeSpeciesSection() {
             className="w-full flex items-center justify-center gap-2 bg-offwhite hover:bg-teal-light text-charcoal py-4 px-6 rounded-lg border border-gray-200 hover:border-teal transition-colors font-semibold text-sm group"
           >
             <span>
-              {expanded ? "Hide" : "View"} all {SPECIES_BREAKDOWN.length} species
+              {expanded ? "Hide" : "View"} the full intake list
             </span>
             <ChevronDown
               size={18}
