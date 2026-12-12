@@ -5,7 +5,22 @@
 // FY 2025-26 from the audited consolidated I&E A/c (Excel, dated 15/10/2026);
 // detailed line-item breakdowns pending typed-up source data.
 
-export const INR_PER_USD = 84.5;
+/**
+ * Rupees per US dollar, the RBI's average reference rate for each Indian
+ * financial year (April–March). Used for every US$ figure on the site.
+ * Source: RBI Handbook of Statistics on Indian Economy, financial-year
+ * average exchange rate table — FY 2023-24 82.7897 and FY 2024-25 84.5756
+ * (HBS 2024-25, Table 136); FY 2025-26 88.31 (HBS 2025-26, Table 133,
+ * released 31 Jul 2026). FY 2021-22 and 2022-23 as previously published here.
+ * Add the new year's average when the RBI publishes it (around July/August).
+ */
+export const USD_RATE_BY_FY: Record<string, number> = {
+  "2021-22": 74.5,
+  "2022-23": 80.2,
+  "2023-24": 82.8,
+  "2024-25": 84.6,
+  "2025-26": 88.3,
+};
 
 export type SubItem = {
   name: string;
@@ -314,7 +329,10 @@ export function formatINR(amount: number): string {
   return neg ? `(${out})` : out;
 }
 
-export function formatUSD(amount: number): string {
-  const usd = Math.round(amount / INR_PER_USD);
+/** "~US$ 12,345" at the given financial year's average rate ("2024-25"). */
+export function formatUSD(amount: number, fy: string): string {
+  const rate = USD_RATE_BY_FY[fy];
+  if (!rate) return "";
+  const usd = Math.round(amount / rate);
   return `~US$ ${usd.toLocaleString("en-US")}`;
 }

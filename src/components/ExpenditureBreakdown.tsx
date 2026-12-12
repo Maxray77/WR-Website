@@ -6,6 +6,7 @@ import {
   EXPENDITURE_BY_YEAR,
   formatINR,
   formatUSD,
+  USD_RATE_BY_FY,
   type YearExpenditure,
 } from "@/lib/expenditure-data";
 
@@ -54,7 +55,7 @@ export default function ExpenditureBreakdown() {
         </span>{" "}
         <span className="text-slate">·</span>{" "}
         <span className="text-slate">
-          {formatUSD(selected.totalExpenditure)}
+          {formatUSD(selected.totalExpenditure, selected.fy)}
         </span>
       </p>
 
@@ -69,8 +70,9 @@ export default function ExpenditureBreakdown() {
 
       <p className="mt-6 text-center text-xs text-slate max-w-2xl mx-auto">
         Figures compiled from audited consolidated financial statements
-        (A. Rehman &amp; Associates, Chartered Accountants). USD conversion
-        at ₹84.5 / US$ for indicative purposes.
+        (A. Rehman &amp; Associates, Chartered Accountants). USD shown at
+        the RBI&rsquo;s average rate for {selected.label} (₹
+        {USD_RATE_BY_FY[selected.fy]} / US$), for indicative purposes.
       </p>
     </div>
   );

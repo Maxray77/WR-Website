@@ -4,6 +4,7 @@ import Link from "next/link";
 import { DollarSign, FileText, FileSpreadsheet, BarChart3, ArrowRight } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
 import ExpenditureBreakdown from "@/components/ExpenditureBreakdown";
+import { USD_RATE_BY_FY } from "@/lib/expenditure-data";
 
 export const metadata: Metadata = {
   title: "Financial Transparency",
@@ -13,7 +14,16 @@ export const metadata: Metadata = {
 
 const FINANCIAL_YEARS = ["FY 2021-22", "FY 2022-23", "FY 2023-24", "FY 2024-25", "FY 2025-26"];
 
-type FinRow = { label: string; values: (string | null)[]; usd?: (string | null)[]; bold?: boolean; surplus?: boolean };
+/** "₹22,72,105" in column idx → "~$30,498" at that year's RBI average rate. */
+function usdOf(inr: string, idx: number): string | null {
+  const rate = USD_RATE_BY_FY[FINANCIAL_YEARS[idx].replace("FY ", "")];
+  const amount = Number(inr.replace(/[^0-9]/g, ""));
+  if (!rate || !amount) return null;
+  const usd = `~$${Math.round(amount / rate).toLocaleString("en-US")}`;
+  return inr.trim().startsWith("(") ? `(${usd})` : usd;
+}
+
+type FinRow = { label: string; values: (string | null)[]; usd?: boolean; bold?: boolean; surplus?: boolean };
 type FinSection = { heading: string; rows: FinRow[] };
 
 const FINANCIAL_TABLE: FinSection[] = [
@@ -24,7 +34,7 @@ const FINANCIAL_TABLE: FinSection[] = [
       { label: "Donations Received in Kind", values: [null, "₹2,07,068", "₹60,465", "₹1,56,016", "₹28,70,044"] },
       { label: "Other Income / Job Work",    values: [null, null, "₹37,654", "₹1,26,730", "₹1,24,195"] },
       { label: "Interest Received",          values: ["₹7,432", "₹12,543", "₹19,247", "₹22,548", "₹16,854"] },
-      { label: "Total Income",               values: ["₹22,72,105", "₹31,06,297", "₹30,08,132", "₹42,66,647", "₹73,22,937"], usd: ["~$30,498", "~$38,732", "~$36,330", "~$50,493", "~$79,167"], bold: true },
+      { label: "Total Income",               values: ["₹22,72,105", "₹31,06,297", "₹30,08,132", "₹42,66,647", "₹73,22,937"], usd: true, bold: true },
     ],
   },
   {
@@ -34,8 +44,8 @@ const FINANCIAL_TABLE: FinSection[] = [
       { label: "Indirect Expenses",          values: ["₹16,16,859", "₹12,65,313", "₹1,24,488", "₹3,71,772", null] },
       { label: "Operating Expenses incl. Depreciation (no Direct/Indirect split)⁴", values: [null, null, null, null, "₹42,52,848"] },
       { label: "Fixed Assets charged to I&E A/c¹", values: ["₹33,900", null, null, null, "₹38,57,624"] },
-      { label: "Total Expenditure",          values: ["₹21,16,944", "₹28,05,707", "₹29,39,721", "₹38,44,343", "₹81,10,472"], usd: ["~$28,415", "~$34,984", "~$35,504", "~$45,495", "~$87,681"], bold: true },
-      { label: "Surplus / (Deficit)",        values: ["₹1,55,180", "₹3,00,591", "₹68,411", "₹4,22,304", "(₹7,87,535)"],   usd: ["~$2,083", "~$3,748", "~$826", "~$4,997", "(~$8,514)"], surplus: true },
+      { label: "Total Expenditure",          values: ["₹21,16,944", "₹28,05,707", "₹29,39,721", "₹38,44,343", "₹81,10,472"], usd: true, bold: true },
+      { label: "Surplus / (Deficit)",        values: ["₹1,55,180", "₹3,00,591", "₹68,411", "₹4,22,304", "(₹7,87,535)"],   usd: true, surplus: true },
     ],
   },
   {
@@ -50,7 +60,7 @@ const FINANCIAL_TABLE: FinSection[] = [
       { label: "Fixed Assets — Net Book Value (WDV)", values: ["₹2,93,098", "₹3,17,701", "₹4,67,208", "₹15,56,533", "₹45,98,515"] },
       { label: "Cash & Bank balances",       values: ["₹3,49,273", "₹5,98,438", "₹4,46,409", "₹1,16,375", "₹1,71,954"] },
       { label: "Security Deposit",           values: ["₹40,000", "₹40,000", "₹40,000", "₹40,000", "₹40,000"] },
-      { label: "Total Assets³",              values: ["₹6,82,361", "₹9,55,849", "₹9,76,566", "₹19,14,374", "₹48,62,881"], usd: ["~$9,159", "~$11,919", "~$11,794", "~$22,655", "~$52,572"], bold: true },
+      { label: "Total Assets³",              values: ["₹6,82,361", "₹9,55,849", "₹9,76,566", "₹19,14,374", "₹48,62,881"], usd: true, bold: true },
       { label: "Capital Fund (closing)",     values: ["₹3,86,692", "₹6,87,283", "₹7,55,694", "₹11,77,998", "₹42,48,088"] },
       { label: "Unsecured Loans (closing)",  values: ["₹1,32,444", "₹1,32,444", "₹1,01,942", "₹44,122", "₹73,254"] },
     ],
@@ -157,9 +167,9 @@ export default function FinancialsPage() {
                                 className={`px-4 py-2.5 text-right font-mono whitespace-nowrap ${valueCls}`}
                               >
                                 {v ?? <span className="text-slate">—</span>}
-                                {row.usd?.[idx] && (
+                                {row.usd && v && (
                                   <span className="block text-xs font-normal text-slate/80 mt-0.5">
-                                    {row.usd[idx]}
+                                    {usdOf(v, idx)}
                                   </span>
                                 )}
                               </td>
@@ -189,7 +199,7 @@ export default function FinancialsPage() {
               Figures compiled from audited consolidated financial statements (A. Rehman & Associates, Chartered Accountants). Direct vs Indirect Expense classification varies year-on-year in the source statements; Total Expenditure is the directly comparable measure. <sup>4</sup> The FY 2025-26 audited I&E A/c lists expenses as a single schedule without a Direct/Indirect split.
             </p>
             <p>
-              US$ figures are translated from the audited INR figures at the FY-average RBI reference rate for each financial year (FY 2021-22: ₹74.5/$, FY 2022-23: ₹80.2/$, FY 2023-24: ₹82.8/$, FY 2024-25: ₹84.5/$). FY 2025-26 is converted at the 1 December 2026 rate, ₹92.5/$. Audited figures are in INR; USD shown for international donors and is indicative only.
+              US$ figures are translated from the audited INR figures at the RBI&rsquo;s average reference rate for each financial year (FY 2021-22: ₹{USD_RATE_BY_FY["2021-22"]}/$, FY 2022-23: ₹{USD_RATE_BY_FY["2022-23"]}/$, FY 2023-24: ₹{USD_RATE_BY_FY["2023-24"]}/$, FY 2024-25: ₹{USD_RATE_BY_FY["2024-25"]}/$, FY 2025-26: ₹{USD_RATE_BY_FY["2025-26"]}/$). Audited figures are in INR; USD shown for international donors and is indicative only.
             </p>
           </div>
 
