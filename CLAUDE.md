@@ -222,6 +222,10 @@ RAZORPAY_WEBHOOK_SECRET=...           # Razorpay webhook HMAC secret
 
 ## Current Status
 
+**Last updated by:** Claude (R3 session) — 2026-12-12 (night) — **Security: Next.js 16.2.9 → 16.5.1** (critical middleware-bypass advisory — the CSRF check, CSP and headers live only in `src/middleware.ts`) + non-forced `npm audit fix`: prod advisories 48 → 19, **0 critical**. Remaining highs are in Sanity's tooling (adm-zip, js-yaml, tar, skills) and need a major Sanity upgrade. Preview checked (middleware headers intact) before merging. Still open: donor draft holds plaintext PAN for 24h in Redis; CSP keeps 'unsafe-inline'.
+
+---
+
 **Last updated by:** Claude (R3 session) — 2026-12-12 (later) — **`/annual-reports` species count 138 → "106+"** (Nadeem's instruction; matches `/species`, JsonLd and Wingman). The expand button now reads "View the full intake list" (the list itself still has 138 names, including duplicates and non-species entries). **TO DO — REMIND NADEEM every session: confirm the exact number of species rescued**, then update every "106+" here and `PARTNER.speciesCount` on raptorrescueusa.org.
 
 ---
