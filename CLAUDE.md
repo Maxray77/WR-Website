@@ -222,6 +222,10 @@ RAZORPAY_WEBHOOK_SECRET=...           # Razorpay webhook HMAC secret
 
 ## Current Status
 
+**Last updated by:** Claude (chat session) — 2026-12-14 (night) — **Team page updated** (`c12b126`, live): Mohammad Afeef removed (left Dec 2026; `public/team/afeef.jpg` deleted; remove his Sanity access); **Mohammad Tasleem** added (Aviary Care & Bird Transport — cleans aviaries, collects birds from partner organisations) and **Meenakshi** added (Housekeeping, part-time) — both have no photo yet (initial-letter placeholder) and short bios; add photos at `/team/tasleem.jpg` and `/team/meenakshi.jpg` when supplied. `/csr` fact sheet now says "team of ten". **Updated CSR profile (Dec 2026, 8 pages)** made outside the repo (`Documents\\Wildlife Rescue\\CSR\\Wildlife_Rescue_CSR_Profile_Dec_2026.pdf` + `_source.html`); `public/csr/wildlife-rescue-csr-profile.pdf` still serves the November version — swap only if Nadeem says so.
+
+---
+
 **Last updated by:** Claude (chat session) — 2026-12-14 — **Image optimisation capped to stay inside Vercel's free allowance.** Vercel warned (second time; first was 27 Nov) that team `maxray77s-projects` hit 75% of the Hobby plan's 5,000 Image Optimization transformations. This site had no `images` settings, so Next.js used its defaults (16 widths). `next.config.ts` now matches R3-Website: WebP only, quality 75, device sizes 640/1080/1920, image sizes 64/256, 31-day cache. No `quality=` props exist in `src/`, so nothing else changed. **Next step if usage still climbs:** pre-convert static `public/` photos to WebP at final size and mark them `unoptimized` (zero transformations), or move the main sites to Pro.
 
 ---
