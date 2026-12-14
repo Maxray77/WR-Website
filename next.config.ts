@@ -4,7 +4,20 @@ const nextConfig: NextConfig = {
   // For Netlify static deploy: set output: "export" and move src/app/api to _api-disabled
   // For full-featured deploy (Vercel): remove output: "export"
 
+  /**
+   * Keep image optimisation within Vercel's free Hobby allowance (5,000
+   * transformations a month, shared by every project in the team):
+   * WebP only, one quality level, fewer sizes, cached for 31 days.
+   * Same settings as raptorrescueusa.org (R3-Website). Each source image
+   * × width × format × quality is a separate transformation, so the Next.js
+   * defaults (8 device sizes + 8 image sizes) multiplied usage.
+   */
   images: {
+    formats: ["image/webp"],
+    qualities: [75],
+    deviceSizes: [640, 1080, 1920],
+    imageSizes: [64, 256],
+    minimumCacheTTL: 2678400,
     remotePatterns: [
       // Sanity CDN — for blog images uploaded via the Studio.
       { protocol: "https", hostname: "cdn.sanity.io" },

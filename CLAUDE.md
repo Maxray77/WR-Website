@@ -222,6 +222,10 @@ RAZORPAY_WEBHOOK_SECRET=...           # Razorpay webhook HMAC secret
 
 ## Current Status
 
+**Last updated by:** Claude (chat session) — 2026-12-14 — **Image optimisation capped to stay inside Vercel's free allowance.** Vercel warned (second time; first was 27 Nov) that team `maxray77s-projects` hit 75% of the Hobby plan's 5,000 Image Optimization transformations. This site had no `images` settings, so Next.js used its defaults (16 widths). `next.config.ts` now matches R3-Website: WebP only, quality 75, device sizes 640/1080/1920, image sizes 64/256, 31-day cache. No `quality=` props exist in `src/`, so nothing else changed. **Next step if usage still climbs:** pre-convert static `public/` photos to WebP at final size and mark them `unoptimized` (zero transformations), or move the main sites to Pro.
+
+---
+
 **Last updated by:** Claude (R3 session) — 2026-12-12 (night) — **Security: Next.js 16.2.9 → 16.5.1** (critical middleware-bypass advisory — the CSRF check, CSP and headers live only in `src/middleware.ts`) + non-forced `npm audit fix`: prod advisories 48 → 19, **0 critical**. Remaining highs are in Sanity's tooling (adm-zip, js-yaml, tar, skills) and need a major Sanity upgrade. Preview checked (middleware headers intact) before merging. Still open: donor draft holds plaintext PAN for 24h in Redis; CSP keeps 'unsafe-inline'.
 
 ---
