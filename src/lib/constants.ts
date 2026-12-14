@@ -96,11 +96,10 @@ export const TEAM = [
     imagePosition: "50% 20%",
   },
   {
-    name: "Mohammad Afeef",
-    role: "Social Media & Outreach",
-    bio: "Mohammad Afeef is a graduate with a Bachelor of Arts (Vocational) in Marketing Management and Retail Business, bringing an academic foundation that supports his work in communication, outreach, and engagement. At 25 years of age, he represents a new generation of professionals combining strategic thinking with creativity and social awareness. In his role, Afeef is responsible for social media management and public awareness campaigns, where he contributes to building visibility, engagement, and outreach for organizational initiatives. His work focuses on creating meaningful digital presence, supporting awareness efforts, and communicating key messages to diverse audiences in an effective and accessible manner. Afeef has a strong interest in education and continuous learning, believing in the power of informed communication to drive positive change. He is also passionate about fitness, maintaining an active lifestyle that supports discipline, focus, and well-being. Outside of his professional responsibilities, he enjoys watching shows and participating in social gatherings, reflecting his interest in culture, storytelling, and community interaction. Mohammad Afeef brings energy, adaptability, and a collaborative approach to his work, contributing to both organizational goals and broader public engagement.",
-    image: "/team/afeef.jpg",
-    imagePosition: "50% 20%",
+    name: "Mohammad Tasleem",
+    role: "Aviary Care & Bird Transport",
+    bio: "Tasleem keeps the aviaries clean for the birds in our care, and travels to Wildlife Rescue's partner organisations to collect injured birds and bring them to the hospital for treatment.",
+    // Photo to come: add /team/tasleem.jpg and set image + imagePosition.
   },
   {
     name: "Samia",
@@ -108,6 +107,12 @@ export const TEAM = [
     bio: "Samia brings over a decade of experience across administration, counselling, and education, and has been working with Wildlife Rescue as an educator since 2026. In her current role, she focuses on conservation education, with a special emphasis on bird protection and environmental awareness. Through Wildlife Rescue's outreach initiatives, Samia conducts interactive educational programs in schools, engaging young students through videos, presentations, quizzes, and hands-on activities. Her approach makes environmental learning accessible, engaging, and meaningful, helping inspire the next generation of wildlife stewards. Driven by a commitment to fitness and a deep love for nature, Samia brings energy, empathy, and purpose to her work, strengthening the organization's mission through education and community engagement. She holds a Bachelor of Arts from Delhi University.",
     image: "/team/samia.jpg",
     imagePosition: "50% 20%",
+  },
+  {
+    name: "Meenakshi",
+    role: "Housekeeping (Part-time)",
+    bio: "Meenakshi works part-time with Wildlife Rescue, looking after housekeeping at the hospital.",
+    // Placeholder: photo and fuller bio to come from Nadeem.
   },
   {
     name: "Ahmad Ghazali",

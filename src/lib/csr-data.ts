@@ -38,7 +38,7 @@ export const CSR_REGISTRATIONS: { label: string; value: string }[] = [
   { label: "NGO Darpan", value: "DL/2019/0225953" },
   { label: "Auditor", value: "A. Rehman & Associates, Chartered Accountants (FRN 023918N)" },
   { label: "Trustees", value: "Mohammad Saud, President · Nadeem Shehzad, Secretary" },
-  { label: "Team", value: "Team of nine led by the two founders, with a part-time veterinarian" },
+  { label: "Team", value: "Team of ten led by the two founders, with a part-time veterinarian and part-time housekeeping" },
   {
     label: "US partner",
     value:

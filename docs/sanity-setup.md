@@ -109,7 +109,7 @@ Without this, posts can take up to 5 minutes to appear after publishing. With it
 Sanity Manage → **Members** → **+ Invite members**.
 
 Recommended roles:
-- **Mohammad Afeef** (Social Media & Outreach) — Editor
+- ~~Mohammad Afeef (Social Media & Outreach)~~ — left Dec 2026; remove his Sanity access
 - **Samia Shafiq** (Conservation Educator) — Editor
 - **Nadeem Shehzad** (Co-Founder) — Administrator
 - **Mohammad Saud** (Co-Founder) — Administrator
