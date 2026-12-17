@@ -18,6 +18,11 @@ export const CONTACT = {
   instagram: "https://www.instagram.com/wildliferescueindia",
   youtube: "https://www.youtube.com/@wildliferescueindia",
   patreon: "https://www.patreon.com/c/wildliferescuedelhi",
+  /* Wildlife Rescue's public Benevity cause profile (356 = India). Benevity
+     runs many companies' workplace-giving and matching portals. Supplied by
+     Nadeem and verified live 17 Dec 2026. R3's own profile is
+     causes.benevity.org/causes/840-873289299 (linked on raptorrescueusa.org). */
+  benevity: "https://causes.benevity.org/causes/356-5635590178187_9d0e",
   mapEmbed: "https://maps.google.com/maps?q=Wildlife+Rescue,+C-6/1+Rehmani+Chowk,+Street+No+9,+Wazirabad+Village,+Delhi+110084,+India&z=17&output=embed",
   usFiscalSponsor: {
     name: "Raptor Rescue and Research Inc.",

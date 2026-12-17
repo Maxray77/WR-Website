@@ -222,6 +222,10 @@ RAZORPAY_WEBHOOK_SECRET=...           # Razorpay webhook HMAC secret
 
 ## Current Status
 
+**Last updated by:** Claude (chat session) — 2026-12-17 (late) — **Benevity workplace-giving links.** WR profile `causes.benevity.org/causes/356-5635590178187_9d0e` (supplied by Nadeem; the ID is not the PAN or any registration number) in `CONTACT.benevity`: new always-visible "Give Through Your Workplace" card on `/donate` (below Patreon, GA4 `donation_method_click` method "Benevity"), a "Benevity profile" button in the `/csr` contact section, and "Workplace Giving (Benevity)" in the footer Get Involved column. R3's profile (`840-873289299`) is on raptorrescueusa.org.
+
+---
+
 **Last updated by:** Claude (chat session) — 2026-12-17 — **R3's Candid Platinum Seal of Transparency on `/donate`** (`cabfbf5`, live): US Donors tab (beside R3 name + EIN) and 501(c)(3) Certificate tab (new row with profile link). `src/components/CandidSeal.tsx`; data in `CONTACT.usFiscalSponsor.candid`. Uses Candid's official widget (redirects to the current seal, so it updates itself on renewal); plain `<img>`, so no Image Optimization cost. The R3 site (raptorrescueusa.org, repo `Maxray77/R3-Website`, Vercel project `r3-website` on the same team) got the seal in its footer, `/donate` and `/impact`.
 
 ---

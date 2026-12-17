@@ -799,6 +799,41 @@ export default function DonateClient() {
               </div>
             </div>
           </div>
+
+          {/* Always-visible workplace giving (Benevity) card */}
+          <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 lg:p-10 mt-8">
+            <div className="grid md:grid-cols-2 gap-8 items-center">
+              <div>
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-9 h-9 rounded-full bg-teal flex items-center justify-center shrink-0">
+                    <Building2 size={18} className="text-white" />
+                  </div>
+                  <h2 className="text-2xl font-bold text-charcoal font-[family-name:var(--font-poppins)]">
+                    Give Through Your Workplace
+                  </h2>
+                </div>
+                <p className="text-slate">
+                  Many companies run employee giving and donation matching on
+                  Benevity. If yours does, you can find Wildlife Rescue there and
+                  give through your workplace portal — your employer may match
+                  your gift.
+                </p>
+              </div>
+              <div className="text-center">
+                <a
+                  href={CONTACT.benevity}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-teal hover:bg-teal-dark text-white font-semibold px-8 py-4 rounded-full transition-colors text-lg shadow-lg"
+                  onClick={() => trackEvent("donation_method_click", { method: "Benevity" })}
+                >
+                  <Building2 size={20} />
+                  Find Us on Benevity
+                </a>
+                <p className="text-xs text-slate mt-3">Opens benevity.org in a new tab</p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 

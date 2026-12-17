@@ -3,6 +3,7 @@ import Link from "next/link";
 import {
   ArrowRight,
   Award,
+  Building2,
   Download,
   Mail,
   Phone,
@@ -28,6 +29,7 @@ import {
   CSR_SPECIES_MIX,
   CSR_TIMELINE,
 } from "@/lib/csr-data";
+import { CONTACT } from "@/lib/constants";
 
 const TITLE = "CSR Partnerships | Wildlife Rescue";
 const DESCRIPTION =
@@ -468,6 +470,14 @@ export default function CsrPage() {
               className="inline-flex items-center gap-2 px-6 py-3 border-2 border-white/70 font-bold rounded-full hover:bg-white hover:text-teal-dark transition-colors"
             >
               <Download size={18} /> CSR profile (PDF)
+            </a>
+            <a
+              href={CONTACT.benevity}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3 border-2 border-white/70 font-bold rounded-full hover:bg-white hover:text-teal-dark transition-colors"
+            >
+              <Building2 size={18} /> Benevity profile
             </a>
           </div>
         </div>
