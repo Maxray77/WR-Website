@@ -24,6 +24,17 @@ export const CONTACT = {
     ein: "87-3289299",
     address: "351 E, 50th St. Apt. # 2, New York, NY – 10022, USA",
     phone: "773-536-9698",
+    /* R3's Candid (formerly GuideStar) profile and Seal of Transparency —
+       Platinum 2026, checked 17 Dec 2026. The widget URL is Candid's official
+       embed; it redirects to the current seal, so it updates itself on renewal.
+       Update sealLevel/sealYear (alt text only) when that happens. */
+    candid: {
+      profileUrl:
+        "https://app.candid.org/profile/14928364/raptor-rescue-and-research-inc-87-3289299",
+      sealWidget: "https://widgets.guidestar.org/TransparencySeal/14928364",
+      sealLevel: "Platinum",
+      sealYear: 2026,
+    },
   },
   /* Statutory registrations. MCA CSR-1 is the one an Indian company's CSR
      officer checks to confirm we can lawfully receive CSR funds, so it must

@@ -14,6 +14,7 @@ import {
   CONTACT,
   FEATURED_RESCUES,
 } from "@/lib/constants";
+import CandidSeal from "@/components/CandidSeal";
 
 const TABS = [
   { id: "online", label: "Online", icon: <CreditCard size={16} /> },
@@ -486,9 +487,12 @@ export default function DonateClient() {
                       Donate through our US fiscal sponsor for a tax-deductible
                       receipt under Section 501(c)(3).
                     </p>
-                    <div className="bg-white rounded-lg p-4 space-y-2 mb-4 text-sm">
-                      <p><span className="text-slate">Organization:</span> <span className="font-semibold text-charcoal">{CONTACT.usFiscalSponsor.name}</span></p>
-                      <p><span className="text-slate">EIN:</span> <span className="font-semibold text-charcoal font-mono">{CONTACT.usFiscalSponsor.ein}</span></p>
+                    <div className="bg-white rounded-lg p-4 mb-4 text-sm flex items-center justify-between gap-4">
+                      <div className="space-y-2">
+                        <p><span className="text-slate">Organization:</span> <span className="font-semibold text-charcoal">{CONTACT.usFiscalSponsor.name}</span></p>
+                        <p><span className="text-slate">EIN:</span> <span className="font-semibold text-charcoal font-mono">{CONTACT.usFiscalSponsor.ein}</span></p>
+                      </div>
+                      <CandidSeal size={72} />
                     </div>
                     <a
                       href="https://raptorrescueusa.org/donate"
@@ -726,9 +730,18 @@ export default function DonateClient() {
                     <span className="text-slate">Public Charity Status</span>
                     <span className="font-semibold text-charcoal">170(b)(1)(A)(vi)</span>
                   </div>
-                  <div className="flex justify-between items-center py-2">
+                  <div className="flex justify-between items-center py-2 border-b border-gray-200">
                     <span className="text-slate">Effective Date</span>
                     <span className="font-semibold text-charcoal">September 1, 2021</span>
+                  </div>
+                  <div className="flex justify-between items-center gap-4 py-2">
+                    <div>
+                      <span className="text-slate block">Candid Seal of Transparency</span>
+                      <a href={CONTACT.usFiscalSponsor.candid.profileUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-teal hover:underline">
+                        {CONTACT.usFiscalSponsor.candid.sealLevel} {CONTACT.usFiscalSponsor.candid.sealYear} — view R3 on Candid
+                      </a>
+                    </div>
+                    <CandidSeal size={64} />
                   </div>
                 </div>
                 <div className="rounded-xl border border-gray-200 overflow-hidden" style={{ height: "80vh" }}>
