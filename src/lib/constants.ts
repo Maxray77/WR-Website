@@ -476,8 +476,8 @@ export const INSTAGRAM_POSTS: InstagramPost[] = [
   },
   {
     id: "5",
-    image: "/facility/enclosure-02.jpg",
-    caption: "Inside our aviary — dozens of raptors recovering for release.",
+    image: "/facility/enclosure-06.jpg",
+    caption: "Inside our aviary — Black Kites recovering for release.",
     permalink: "https://www.instagram.com/wildliferescueindia/",
   },
   {

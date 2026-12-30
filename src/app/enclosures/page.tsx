@@ -76,34 +76,9 @@ const DESIGN_PRINCIPLES = [
 
 const AVIARY_GALLERY = [
   {
-    src: "/facility/enclosure-01.jpg",
-    alt: "Raptors perched on rails inside a recovery enclosure — Black Kites and Egyptian Vultures behind protective mesh at Wildlife Rescue",
-    caption: "Recovery Enclosure — Mixed Raptors",
-  },
-  {
-    src: "/facility/enclosure-02.jpg",
-    alt: "Large flight aviary filled with dozens of raptors including Black Kites and Egyptian Vultures perched at multiple levels at Wildlife Rescue",
-    caption: "Main Flight Aviary — Pre-Release",
-  },
-  {
-    src: "/facility/enclosure-03.jpg",
-    alt: "Raptors including Egyptian Vultures and Black Kites perched together in an aviary enclosure viewed through mesh at Wildlife Rescue",
-    caption: "Aviary Interior — Species Mix",
-  },
-  {
     src: "/facility/enclosure-04.jpg",
     alt: "Raptors inside an enclosure at the Wildlife Rescue aviary complex",
     caption: "Inside the Aviary Complex",
-  },
-  {
-    src: "/facility/enclosure-05.jpg",
-    alt: "Birds perched at multiple levels inside a Wildlife Rescue enclosure",
-    caption: "Multi-Level Perching",
-  },
-  {
-    src: "/facility/enclosure-06.jpg",
-    alt: "Rehabilitating birds in a flight enclosure at Wildlife Rescue",
-    caption: "Flight Conditioning Enclosure",
   },
   {
     src: "/facility/enclosure-07.jpg",
@@ -233,14 +208,13 @@ export default function EnclosuresPage() {
                 rehabilitation work.
               </p>
             </div>
-            <div className="aspect-[4/3] rounded-2xl overflow-hidden border border-gray-100 shadow-md">
-              <video
-                src="/facility/aviaries.mp4"
-                muted
-                autoPlay
-                loop
-                playsInline
-                className="w-full h-full object-cover"
+            <div className="aspect-[4/3] relative rounded-2xl overflow-hidden border border-gray-100 shadow-md">
+              <Image
+                src="/facility/enclosure-06.jpg"
+                alt="Black Kites perched in an aviary at Wildlife Rescue"
+                fill
+                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 50vw"
               />
             </div>
           </div>
@@ -281,9 +255,9 @@ export default function EnclosuresPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             title="Inside Our Aviaries"
-            subtitle="Dozens of raptors share these spaces — Black Kites, Egyptian Vultures, owls, and others — at different stages of their journey home."
+            subtitle="Birds in our care at different stages of recovery, rebuilding strength for the journey home."
           />
-          <div className="grid sm:grid-cols-3 gap-4">
+          <div className="grid sm:grid-cols-2 gap-4">
             {AVIARY_GALLERY.map((img) => (
               <div
                 key={img.src}
@@ -295,7 +269,7 @@ export default function EnclosuresPage() {
                     alt={img.alt}
                     fill
                     className="object-cover"
-                    sizes="(max-width: 640px) 100vw, 33vw"
+                    sizes="(max-width: 640px) 100vw, 50vw"
                   />
                 </div>
                 <p className="p-3 text-xs text-slate font-medium text-center">
