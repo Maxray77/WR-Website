@@ -15,7 +15,7 @@ export const CSR_CONTACT = {
 export const CSR_PROFILE_PDF = "/csr/wildlife-rescue-csr-profile.pdf";
 
 export const CSR_HEADLINE_STATS = [
-  { value: "41,000+", label: "birds received", sub: "since 2010" },
+  { value: "42,000+", label: "birds received", sub: "since 2010" },
   { value: "11,282", label: "birds received", sub: "in 2023–2025" },
   { value: "88.6%", label: "raptors and owls", sub: "19 species" },
   { value: "365", label: "days a year", sub: "never closes" },

@@ -257,7 +257,7 @@ export default function FinancialsPage() {
             Looking for our rescue data?
           </h2>
           <p className="mt-3 text-slate max-w-2xl mx-auto">
-            See 16 years of intake statistics, growth phases, and our complete archive of
+            See 17 years of intake statistics, growth phases, and our complete archive of
             yearly rescue reports.
           </p>
           <Link
