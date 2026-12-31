@@ -223,6 +223,27 @@ export default function FinancialsPage() {
             </a>
           </div>
 
+          {/* Audited FCRA accounts — published each year by 31 December (FCRA Rules 2011, rule 13) */}
+          <div id="fcra" className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 mb-12 scroll-mt-24">
+            <h3 className="text-lg font-bold text-charcoal font-[family-name:var(--font-poppins)]">
+              Audited FCRA Accounts
+            </h3>
+            <p className="mt-2 text-sm text-slate max-w-3xl">
+              Audited statement of accounts for foreign contributions received and used under the Foreign
+              Contribution (Regulation) Act, 2010 (registration no. 231661878): Balance Sheet, Income &amp;
+              Expenditure Account, Receipts &amp; Payments Account and Fixed Assets Schedule.
+            </p>
+            <a
+              href="/annual-reports/wr-fcra-audited-accounts-2025-26.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex items-center gap-2 bg-teal hover:bg-teal-dark text-white px-5 py-2.5 rounded-lg text-sm font-semibold transition-colors"
+            >
+              <FileText className="w-4 h-4" />
+              FCRA Accounts FY 2025-26 (PDF)
+            </a>
+          </div>
+
           {/* Per-Year Expenditure Breakdown — interactive year tabs */}
           <ExpenditureBreakdown />
         </div>

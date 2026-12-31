@@ -222,6 +222,8 @@ RAZORPAY_WEBHOOK_SECRET=...           # Razorpay webhook HMAC secret
 
 ## Current Status
 
+**Last updated by:** Claude Code — 2026-12-31 — **Audited FCRA accounts on `/financials`.** New "Audited FCRA Accounts" box (`/financials#fcra`) links to `public/annual-reports/wr-fcra-audited-accounts-2025-26.pdf` (4 signed pages: Balance Sheet, I&E, R&P, Fixed Assets). Published for FCRA Rule 13: add each new year's accounts by 31 December and keep the earlier PDFs.
+
 **Last updated by:** Claude (chat session) — 2026-12-17 (late) — **Benevity workplace-giving links.** WR profile `causes.benevity.org/causes/356-5635590178187_9d0e` (supplied by Nadeem; the ID is not the PAN or any registration number) in `CONTACT.benevity`: new always-visible "Give Through Your Workplace" card on `/donate` (below Patreon, GA4 `donation_method_click` method "Benevity"), a "Benevity profile" button in the `/csr` contact section, and "Workplace Giving (Benevity)" in the footer Get Involved column. R3's profile (`840-873289299`) is on raptorrescueusa.org.
 
 ---
