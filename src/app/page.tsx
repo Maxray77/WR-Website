@@ -154,7 +154,6 @@ export default async function Home() {
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                priority
               />
             </div>
 
@@ -206,7 +205,6 @@ export default async function Home() {
                   src="/atb-poster.jpg"
                   alt="All That Breathes — HBO Original. Academy Award Nominee, Documentary Feature Film."
                   fill
-                  priority
                   sizes="(max-width: 640px) 100vw, 384px"
                   className="object-cover"
                 />
